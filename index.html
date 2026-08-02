@@ -1,187 +1,434 @@
-
-<!--
-Author: W3layouts
-Author URL: http://w3layouts.com
-License: Creative Commons Attribution 3.0 Unported
-License URL: http://creativecommons.org/licenses/by/3.0/
--->
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Welcome Page - Jingyi Zou</title>
-<link href="css/bootstrap.css" rel='stylesheet' type='text/css'/>
-<link href="css/style.css" rel="stylesheet" type="text/css" media="all"/>
-<link href='http://fonts.googleapis.com/css?family=Source+Code+Pro:200,300,400,500,600,700,900' rel='stylesheet' type='text/css'>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="keywords" content="Jalil Responsive web template, Bootstrap Web Templates, Flat Web Templates, Andriod Compatible web template, 
-Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, SonyErricsson, Motorola web design" />
-<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
-<script src="js/jquery.min.js"> </script>
-<!---- start-smoth-scrolling---->
-		<script type="text/javascript" src="js/move-top.js"></script>
-		<script type="text/javascript" src="js/easing.js"></script>
-		<script type="text/javascript">
-			jQuery(document).ready(function($) {
-				$(".scroll").click(function(event){		
-					event.preventDefault();
-					$('html,body').animate({scrollTop:$(this.hash).offset().top},900);
-				});
-			});
-		</script>
- 	<!---- start-smoth-scrolling---->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jingyi Zou — Robotics & Tactile Sensing</title>
+<meta name="description" content="Jingyi Zou — robotics researcher working on tactile sensing, robot learning, and contact-rich manipulation." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238aa394'/%3E%3Cpath d='M19 21 H45 L19 43 H45' fill='none' stroke='%23f4f3ef' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='21' r='4.2' fill='%23f4f3ef'/%3E%3Ccircle cx='45' cy='43' r='5.2' fill='%23c39a7a' stroke='%23f4f3ef' stroke-width='2'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #ecebe6;
+    --card: #ffffff;
+    --ink: #3f3d3a;
+    --soft: #8a857d;
+    --sage: #8aa394;
+    --sage-soft: #e7ede9;
+    --blue: #93a3b5;
+    --blue-soft: #e9edf2;
+    --clay: #c39a7a;
+    --rose: #c9a3a4;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(150deg, #e9e7e1, #e4e6de);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  a { color: var(--sage); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(8px);
+    background: rgba(236, 235, 230, 0.85);
+    border-bottom: 1px solid rgba(63, 61, 58, 0.08);
+  }
+  nav .wrap { display: flex; align-items: center; gap: 22px; padding: 14px 24px; }
+  nav .name { font-weight: 700; margin-right: auto; }
+  nav a { color: var(--ink); font-size: 14.5px; }
+  nav a.zouki {
+    background: var(--sage); color: #fff; padding: 6px 16px; border-radius: 999px;
+    font-weight: 600;
+  }
+  nav a.zouki:hover { text-decoration: none; opacity: 0.9; }
+
+  header.hero { padding: 90px 0 60px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; margin-bottom: 14px; }
+  .hero h1 span { color: var(--sage); }
+  .hero p.lead { font-size: 19px; color: var(--soft); max-width: 640px; }
+  .hero .links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero .links a {
+    background: var(--card); border-radius: 999px; padding: 8px 18px;
+    font-size: 14.5px; color: var(--ink); box-shadow: 0 8px 24px -12px rgba(63,61,58,.18);
+  }
+  .hero .links a:hover { text-decoration: none; transform: translateY(-1px); }
+
+  section { padding: 44px 0; }
+  h2.sec {
+    font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--soft); margin-bottom: 22px; font-weight: 700;
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border-radius: 20px; padding: 24px;
+    box-shadow: 0 12px 30px -16px rgba(63,61,58,.16);
+  }
+  .card .tag {
+    display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px;
+    padding: 3px 12px; margin-bottom: 12px;
+  }
+  .tag.hw { background: var(--sage-soft); color: #5c7568; }
+  .tag.data { background: var(--blue-soft); color: #5d7286; }
+  .tag.ml { background: #efe6dd; color: #96714f; }
+  .card h3 { font-size: 17px; margin-bottom: 8px; }
+  .card p { font-size: 14.5px; color: var(--soft); }
+  .card .more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; }
+
+  .zouki-banner {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+    background: var(--sage); color: #fff; border-radius: 24px; padding: 26px 30px;
+  }
+  .zouki-banner svg { flex-shrink: 0; }
+  .zouki-banner h3 { font-size: 19px; margin-bottom: 4px; }
+  .zouki-banner p { font-size: 14.5px; opacity: 0.92; }
+  .zouki-banner a.btn {
+    margin-left: auto; background: #fff; color: var(--sage); font-weight: 700;
+    padding: 10px 22px; border-radius: 999px;
+  }
+  .zouki-banner a.btn:hover { text-decoration: none; }
+  .zouki-banner a.btn.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.7); }
+
+  .news-list { list-style: none; margin-left: 6px; border-left: 2px solid #d9d6ce; }
+  .news-list li { position: relative; padding: 0 0 18px 26px; }
+  .news-list li:last-child { padding-bottom: 0; }
+  .news-list li::before {
+    content: ""; position: absolute; left: -7px; top: 7px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--sage); border: 3px solid var(--card);
+  }
+  .news-date { font-size: 12.5px; font-weight: 700; color: var(--soft); letter-spacing: 0.04em; }
+  .news-list p { font-size: 14.5px; color: var(--ink); }
+  .news-list p strong { font-weight: 600; }
+
+  .pub { background: var(--card); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
+  .pub p { font-size: 14.5px; }
+  .pub .venue { color: var(--soft); font-size: 13px; }
+
+  footer { padding: 40px 0 60px; color: var(--soft); font-size: 13.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  footer .foot-links { margin-left: auto; display: flex; gap: 14px; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 32px; }
+    nav a:not(.name):not(.zouki) { display: none; }
+    .zouki-banner a.btn { margin-left: 0; }
+  }
+</style>
 </head>
 <body>
-<!--body-->
-<div id="home" class="banner">
-	 <div class="container">
-		 <div class="top-header">		  
-				<div class="logo">
-					<a href="index.html"><img src="images/logo.png" alt="" /></a>
-				</div>
-			  <div class="top-menu">
-					<span class="menu"> </span>
-				  <ul>
-				      <nav class="cl-effect-5">
-							<li><a class="active scroll"  href="#home"><span data-hover="HOME">HOME</span></a></li> 
-							<li>/</li>
-							<li><a class="scroll" href="#research"><span data-hover="RESEARCH">RESEARCH</span></a></li>
-							<li>/</li>
-							<li><a class="scroll" href="#publications"><span data-hover="PUBLICATIONS">PUBLICATIONS</span></a></li> 
-							<li>/</li>
-							<li><a class="scroll" href="#notes"><span data-hover="NOTES & CODES">NOTES & CODES</span></a></li> 
-							<li>/</li>
-							<li><a class="scroll" href="#contact"><span data-hover="CONTACT ME">CONTACT ME</span></a></li>
-					 </nav>
-				  </ul>			 	 
-			  </div>	
-				<!-- script-for-menu -->
-			 <script>
-				$("span.menu").click(function(){
-					$(".top-menu ul").slideToggle("slow" , function(){
-					});
-				});
-			 </script>
-			 <!-- script-for-menu -->
-			 <div class="clearfix"></div>			
-		 </div>	 
-		 <div class="banner-info">	
-			<h1>Nice to meet U!</h1>
-			<h3>WELCOME TO JINGYI ZOU'S WEBSITE</h3>
-			<a class="downarrow scroll" href="#research"><span> </span></a>
-		 </div>
-	 </div>
-</div>
-<!---->
-<div id="research" class="service">
-	 <div class="container">
-		 <div class="service-head">
-		 <h3>RESEARCH</h3>
-		 <h4>WHAT DO I DO?</h4>
-		 </div>
-		 <div class="service-grids">
-			 <div class="col-md-4 service-grid">
-				 <img src="images/pic1.png" alt=""/>
-				 <h3>2D MATERIAL</h3>
-				 <h4>GROWTH, TRANSFER & CHARACTERIZATION</h4>
-			 </div>
-			 <div class="col-md-4 service-grid">
-				 <img src="images/pic2.png" alt=""/>
-				 <h3>RECTENNA</h3>
-				 <h4>INFRARED ENERGY HARVESTING</h4>
-			 </div>
-			 <div class="col-md-4 service-grid">
-				 <img src="images/pic3.png" alt=""/>
-				 <h3>SPINTRONICS</h3>
-				 <h4>MRAM, NSD & OTHERS</h4>
-			 </div>
-			 <div class="clearfix"></div>
-		 </div>		 
-	 </div>
-</div>
-<!---->
-<div class="author">
-	 <div class="container">
-		 
-		 <h3>Art is a step from what is obvious and well-known toward what is arcane and concealed.</h3>
-		 <h4>- KAHLIL GIBRAN</h4>
-	 </div>
-</div>
-<!---->
-<div id="publications" class="service">
-	 <div class="container">
-		 <div class="service-head">
-			 <h3>PUBLICATIONS</h3>
-			 <br />
-			 <br />
-		 </div>
-		 <div>
-		     <h4><b>2019</b></h4>
-		     <br />
-		     <h4>[1] Chen, W., Xie, X., Zong, J. et al. Growth and Thermo-driven Crystalline Phase Transition of Metastable Monolayer 1T′-WSe2 Thin Film.
-			     <span>Sci Rep 9, 2685 (2019) doi:<a href="https://doi.org/10.1038/s41598-019-39238-7" style="color:blue">10.1038/s41598-019-39238-7</a></span></h4>
-		     <br />
-		     <h4>Visit my <a href="https://scholar.google.cz/citations?user=lxYhBAUAAAAJ&hl=en" style="color:blue">Google Scholar</a> page for more information.</h4>
-		</div>
-	 </div>
-</div>	 
-<!---->
-<div id="notes" class="teamwork">
-	 <div class="container">
-		 <div class="team-head">
-		 <h3>NOTES & CODES</h3>
-		 <h4>FOR LEARNING REFERENCE ONLY</h4>
-		 </br>
-		 </br>
-		 </div>
-		 <div style="color:white;font-family:'Source code pro'">
-		 <h4>PN Junctions and Metal Semiconductor Contact <a href="notes/PN Junctions and Metal Semiconductor Contact.tex" style="color:yellow">TeX</a> 
-			<a href="notes/PN Junctions and Metal Semiconductor Contact.pdf" style="color:yellow">PDF</a></h4>
-		</br>
-		<h4>Schottky Diode and Ohmic Contact <a href="SchottkyJunctionAndOhmicContact.jpeg" style="color:yellow">JPEG</a></h4> 
-		 </div>
-	 </div>
-</div>
-<!---contact-->
-<div id="contact" class="contact">
-	 <div class="container">
-		 <h3>CONTACT ME</h3>
-		 <h4>GREAT TO MAKE FRIENDS WITH YOU</h4>
-		 <div class="contact-form">
-			 <form name="sendmail" action=mailto:jzou9947@foxmail.com>
-				 <div class="col-md-6 contact-left">
-					<textarea name="body" placeholder="Message" required></textarea>
-				 </div>
-				 <div class="col-md-6 contact-right">
-					  <input name="cc" type="text" placeholder="E-mail Address" required/>
-					  <input name="subject" type="text" placeholder="Subject" required/> 
-					  <input type="submit" value="SEND"/>
-				  </div>
-				 <div class="clearfix"></div>
-			 </form>
-	     </div>
-	 </div>
-</div>
-<!---fotter-->
-<div class="fotter">
-	 <p>Copyrights &copy; 2019 JZ All rights reserved | Template by <a href="http://w3layouts.com/">W3layouts</a></p>
-</div>
-<!---->
 
-<a href="#home" id="toTop" class="scroll" style="display: block;"> <span id="toTopHover" style="opacity: 1;"> </span></a>
-<script type="text/javascript">
-		$(document).ready(function() {
-				/*
-				var defaults = {
-				containerID: 'toTop', // fading element id
-				containerHoverID: 'toTopHover', // fading element hover id
-				scrollSpeed: 1200,
-				easingType: 'linear' 
-				};
-				*/
-		$().UItoTop({ easingType: 'easeOutQuart' });
-});
-</script>
+<nav>
+  <div class="wrap">
+    <span class="name">Jingyi Zou</span>
+    <a href="#news">News</a>
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+    <!-- TODO: replace with your deployed Zouki URL after deployment -->
+    <a class="zouki" href="https://zouki-gnhh.onrender.com">Zouki ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Robots that <span>feel</span> what they touch.</h1>
+    <p class="lead">
+      I'm Jingyi Zou (she/her), a researcher at Carnegie Mellon University's
+      School of Computer Science working on tactile sensing and robot
+      learning — building fingertip sensors, contact-rich manipulation
+      datasets, and policies that use touch, from real hardware to
+      simulation. My Ph.D. work built atomically thin synaptic devices for
+      neuromorphic computing; now I'm teaching robots to feel.
+    </p>
+    <div class="links">
+      <a href="https://github.com/Jingyi-Z" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://huggingface.co/Jingyi-Z" target="_blank" rel="noopener">Hugging Face</a>
+      <a href="https://scholar.google.com/citations?user=lxYhBAUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/jingyi-z/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:jingyizou01@gmail.com">Email</a>
+    </div>
+  </div>
+</header>
+
+<section id="news">
+  <div class="wrap">
+    <h2 class="sec">Recent updates</h2>
+    <div class="card">
+      <ol class="news-list">
+        <li>
+          <span class="news-date">Jul 2026</span>
+          <p><strong>Sim-to-real pipeline running end to end.</strong>
+          GR00T N1.6 fine-tuned on Isaac Sim demos reaches 50% success in
+          simulation from a cloud GPU; real-robot rollouts via a Raspberry Pi
+          client expose the sim-to-real gap we're now closing.</p>
+        </li>
+        <li>
+          <span class="news-date">Jul 2026</span>
+          <p><strong>XLeRobot build underway.</strong> The dual-arm mobile
+          manipulator's wheel base is printed and assembled; arms, camera mast
+          and fin-ray grippers are coming off the printer next.</p>
+        </li>
+        <li>
+          <span class="news-date">Jul 2026</span>
+          <p><strong>Dual-Paxini recording unblocked.</strong> Extension
+          cables validated — both 52-taxel fingertips now record in real time
+          through the LeRobot stack.</p>
+        </li>
+        <li>
+          <span class="news-date">Jun 2026</span>
+          <p><strong>MLXTAC released.</strong> A 70-episode contact-rich
+          manipulation dataset pairing magnetic tactile sensing with RGB and
+          proprioception, openly available on
+          <a href="https://huggingface.co/datasets/Jingyi-Z/mlxtac" target="_blank" rel="noopener">Hugging Face</a>.</p>
+        </li>
+        <li>
+          <span class="news-date">Jun 2026</span>
+          <p><strong>Tactile ACT ladder: first phases trained.</strong>
+          Baseline and tactile-as-state ACT policies trained across three
+          grasp tasks, with six checkpoints published on Hugging Face.</p>
+        </li>
+        <li>
+          <span class="news-date">May 2026</span>
+          <p><strong>Gripper jaws v2.</strong> Both tactile jaws rebuilt from
+          verified hardware geometry, cutting added fingertip bulk from
+          ~28 mm to ~5 mm.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="sec">About</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag data">Education</span>
+        <h3>Carnegie Mellon University</h3>
+        <p>
+          Ph.D., Electrical and Computer Engineering (2025).<br />
+          Advisor: Prof. Xu Zhang. Dissertation on atomically thin 2D synaptic
+          devices for power-efficient neuromorphic computing.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag data">Education</span>
+        <h3>Nanjing University</h3>
+        <p>
+          B.S., Physics — Condensed Matter Physics (2019).<br />
+          MBE growth and characterization of monolayer TMD alloys in the MBE
+          Lab with Prof. Yi Zhang.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag hw">Along the way</span>
+        <h3>From atoms to robots</h3>
+        <p>
+          Spintronics at UCLA's Device Research Lab (CSST program, Prof. Kang
+          L. Wang), X-ray optics at the Institute of High Energy Physics, and
+          two semesters as TA for CMU's Memory Devices and Micro/Nano Systems
+          Fabrication courses. Cleanroom-trained hands turn out to be good at
+          building grippers.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2 class="sec">Research</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag hw">Hardware</span>
+        <h3>Tactile fingertip grippers</h3>
+        <p>
+          SO-101 gripper jaws redesigned around commercial Hall-effect tactile
+          sensors: a magnet-embedded TPU fingertip for the MLX90393 single-taxel
+          sensor and dual 52-taxel Paxini fingertips, with real-time recording
+          integrated into the LeRobot stack.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag data">Dataset</span>
+        <h3>MLXTAC</h3>
+        <p>
+          A contact-rich manipulation dataset pairing single-taxel magnetic
+          tactile sensing with wrist and top RGB and proprioception — 70
+          episodes of grasping and pick-and-place, openly released.
+        </p>
+        <a class="more" href="https://huggingface.co/datasets/Jingyi-Z/mlxtac" target="_blank" rel="noopener">Dataset ↗</a>
+      </div>
+      <div class="card">
+        <span class="tag ml">Robot learning</span>
+        <h3>Tactile policy learning</h3>
+        <p>
+          Measuring how touch improves manipulation policies by climbing a
+          ladder of tactile integrations in ACT and Pi0.5 — from baseline to
+          tactile-as-state to learned encoders — in a policy-agnostic fork of
+          LeRobot.
+        </p>
+        <a class="more" href="https://github.com/Jingyi-Z/lerobotac/tree/hall-sensor" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+      <div class="card">
+        <span class="tag ml">Sim-to-real</span>
+        <h3>Sim-to-real with NVIDIA Isaac</h3>
+        <p>
+          An end-to-end imitation-learning pipeline: Isaac Sim tasks and demos,
+          GR00T fine-tuning on a cloud GPU, and deployment to a real SO-101
+          through a Raspberry Pi robot client — now working on closing the
+          sim-to-real gap.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag hw">Platform</span>
+        <h3>XLeRobot — dual-arm mobile manipulator</h3>
+        <p>
+          A low-cost dual-arm, mobile SO-101 platform with fin-ray grippers and
+          VR teleoperation, built for bimanual, contact-rich data collection
+          with tactile integration.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag hw">Sensing</span>
+        <h3>Custom 16-taxel tactile PCB</h3>
+        <p>
+          A custom fingertip PCB with sixteen taxels and a microphone channel
+          sampling at ~130 Hz, designed for dense contact-event detection on
+          low-cost grippers.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag ml">Ph.D. work</span>
+        <h3>2D synaptic devices &amp; reservoir computing</h3>
+        <p>
+          An interfacial-charge-based MoS<sub>2</sub> synaptic transistor with
+          ~10<sup>5</sup> analog switching ratio at ~50 pW programming power,
+          plus a physics-based device simulator used as a physical reservoir —
+          92% on MNIST with a single device's dynamics.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="zouki-banner">
+      <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f4f3ef"/><path d="M19 21 H45 L19 43 H45" fill="none" stroke="#8aa394" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="21" r="4.2" fill="#8aa394"/><circle cx="45" cy="43" r="5.2" fill="#c39a7a" stroke="#8aa394" stroke-width="2"/></svg>
+      <div>
+        <h3>Zouki — my research workbench</h3>
+        <p>I built (well, vibe-coded) an AI-assisted workbench that tracks my projects and writes my progress reports. The updates above come from it. Want to help with something? Check the open quests.</p>
+      </div>
+      <!-- TODO: replace with your deployed Zouki URL after deployment (both links) -->
+      <a class="btn" href="https://zouki-gnhh.onrender.com">Open Zouki ↗</a>
+      <a class="btn ghost" href="https://zouki-gnhh.onrender.com/q">Quest board ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <h2 class="sec">Publications</h2>
+
+    <div class="pub">
+      <p>Tunable pixelated graphene based thermal infrared emitter array and its electrothermal characterization</p>
+      <p class="venue">Y. Zhong, X. Liu, Z. Wang, <strong>J. Zou</strong>, T. Huang, S. Lin, et al. — Journal of Quantitative Spectroscopy and Radiative Transfer, 109817 (2026)</p>
+    </div>
+
+    <div class="pub">
+      <p>Electrically programmable pixelated coherent mid-infrared thermal emission</p>
+      <p class="venue">X. Liu, Y. Zhong, Z. Wang, T. Huang, S. Lin, <strong>J. Zou</strong>, et al. — Nature Communications 16, 1665 (2025)</p>
+    </div>
+
+    <div class="pub">
+      <p>Reconfigurable Integrated High-Speed Thermal Metamaterial Pixel Arrays</p>
+      <p class="venue">Y. Zhong, X. Liu, Z. Wang, T. Huang, <strong>J. Zou</strong>, S. Lin, et al. — Nano Letters 25 (33), 12712–12718 (2025)</p>
+    </div>
+
+    <div class="pub">
+      <p>Reconfigurable Ultrafast Thermal Metamaterial Pixel Arrays by Dual-Gate Graphene Transistors
+        <a href="https://arxiv.org/abs/2506.04372" target="_blank" rel="noopener">arXiv:2506.04372</a></p>
+      <p class="venue">Y. Zhong, X. Liu, Z. Wang, T. Huang, <strong>J. Zou</strong>, S. Lin, et al. — preprint (2025)</p>
+    </div>
+
+    <div class="pub">
+      <p>Power efficient MoS<sub>2</sub> synaptic devices based on Maxwell–Wagner interfacial charging in binary oxides <span style="background:var(--sage-soft); color:#5c7568; font-size:12px; font-weight:600; border-radius:999px; padding:2px 10px; margin-left:6px;">first author</span></p>
+      <p class="venue"><strong>J. Zou</strong>, S. Lin, T. Huang, H. Liu, Y. Liu, Y. Zhong, et al. — 2D Materials 11 (1), 015009 (2024)</p>
+    </div>
+
+    <div class="pub">
+      <p>Physical Vapor Deposition of High-Mobility P-Type Tellurium and Its Applications for Gate-Tunable van der Waals PN Photodiodes</p>
+      <p class="venue">T. Huang, S. Lin, <strong>J. Zou</strong>, Z. Wang, Y. Zhong, et al. — ACS Applied Materials & Interfaces 17 (1), 1861–1868 (2024)</p>
+    </div>
+
+    <div class="pub">
+      <p>Artificial neuronal devices based on emerging materials: neuronal dynamics and applications</p>
+      <p class="venue">H. Liu, Y. Qin, H.-Y. Chen, J. Wu, J. Ma, Z. Du, N. Wang, <strong>J. Zou</strong>, et al. — Advanced Materials 35 (37), 2205047 (2023)</p>
+    </div>
+
+    <div class="pub">
+      <p>Circuit-level memory technologies and applications based on 2D materials</p>
+      <p class="venue">J. Ma, H. Liu, N. Yang, <strong>J. Zou</strong>, S. Lin, Y. Zhang, et al. — Advanced Materials 34 (48), 2202371 (2022)</p>
+    </div>
+
+    <div class="pub">
+      <p>Controlled growth of two-dimensional InAs single crystals via van der Waals epitaxy</p>
+      <p class="venue">J. Dai, T. Yang, Z. Jin, Y. Zhong, X. Hu, <strong>J. Zou</strong>, et al. — Nano Research 15 (11), 9954–9959 (2022)</p>
+    </div>
+
+    <div class="pub">
+      <p>Strongly surface state carrier-dependent spin–orbit torque in magnetic topological insulators</p>
+      <p class="venue">X. Che, Q. Pan, B. Vareskic, <strong>J. Zou</strong>, L. Pan, P. Zhang, et al. — Advanced Materials 32 (16), 1907661 (2020)</p>
+    </div>
+
+    <div class="pub">
+      <p>Band engineering in epitaxial monolayer transition metal dichalcogenides alloy Mo<sub>x</sub>W<sub>1−x</sub>Se<sub>2</sub> thin films</p>
+      <p class="venue">X. Xie, Y. Ding, J. Zong, W. Chen, <strong>J. Zou</strong>, et al. — Applied Physics Letters 116 (19) (2020)</p>
+    </div>
+
+    <div class="pub">
+      <p>Growth and Thermo-driven Crystalline Phase Transition of Metastable Monolayer 1T′-WSe<sub>2</sub> Thin Film
+        <a href="https://doi.org/10.1038/s41598-019-39238-7" target="_blank" rel="noopener">doi:10.1038/s41598-019-39238-7</a></p>
+      <p class="venue">W. Chen, X. Xie, J. Zong, T. Chen, D. Lin, F. Yu, S. Jin, L. Zhou, <strong>J. Zou</strong>, et al. — Scientific Reports 9, 2685 (2019)</p>
+    </div>
+
+    <p style="font-size:14px; color:var(--soft);">
+      Full list and citation metrics on
+      <a href="https://scholar.google.com/citations?user=lxYhBAUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="sec">Contact</h2>
+    <p>
+      The fastest way to reach me is email:
+      <a href="mailto:jingyizou01@gmail.com">jingyizou01@gmail.com</a>,
+      or find me on <a href="https://www.linkedin.com/in/jingyi-z/" target="_blank" rel="noopener">LinkedIn</a>.
+      I'm always happy to talk about tactile sensing, robot learning, or
+      low-cost robot hardware — and I'm currently open to postdoc and
+      industry R&amp;D opportunities.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jingyi Zou</span>
+    <div class="foot-links">
+      <a href="https://github.com/Jingyi-Z">GitHub</a>
+      <a href="https://huggingface.co/Jingyi-Z">Hugging Face</a>
+      <a href="https://www.linkedin.com/in/jingyi-z/">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
