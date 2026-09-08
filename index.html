@@ -104,6 +104,15 @@
   .news-list p { font-size: 14.5px; color: var(--ink); }
   .news-list p strong { font-weight: 600; }
 
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .gallery figure {
+    background: var(--card); border-radius: 20px; overflow: hidden;
+    box-shadow: 0 12px 30px -16px rgba(63,61,58,.16);
+  }
+  .gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .gallery figcaption { padding: 14px 18px; font-size: 13.5px; color: var(--soft); line-height: 1.5; }
+  .gallery figcaption strong { color: var(--ink); font-weight: 600; }
+
   .pub { background: var(--card); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
   .pub p { font-size: 14.5px; }
   .pub .venue { color: var(--soft); font-size: 13px; }
@@ -127,6 +136,8 @@
     <a href="#news">News</a>
     <a href="#about">About</a>
     <a href="#research">Research</a>
+    <a href="#earlier">Earlier research</a>
+    <a href="#lab">In the lab</a>
     <a href="#publications">Publications</a>
     <a href="#contact">Contact</a>
     <!-- TODO: replace with your deployed Zouki URL after deployment -->
@@ -142,8 +153,10 @@
       School of Computer Science working on tactile sensing and robot
       learning — building fingertip sensors, contact-rich manipulation
       datasets, and policies that use touch, from real hardware to
-      simulation. My Ph.D. work built atomically thin synaptic devices for
-      neuromorphic computing; now I'm teaching robots to feel.
+      simulation. I lead a physical AI team spanning two CMU research groups,
+      the labs of Prof. Xu Zhang and Prof. Min Xu. My Ph.D. work built
+      atomically thin synaptic devices for neuromorphic computing; now I'm
+      teaching robots to feel.
     </p>
     <div class="links">
       <a href="https://github.com/Jingyi-Z" target="_blank" rel="noopener">GitHub</a>
@@ -160,6 +173,34 @@
     <h2 class="sec">Recent updates</h2>
     <div class="card">
       <ol class="news-list">
+        <li>
+          <span class="news-date">Sep 2026</span>
+          <p><strong>SoTac grows to 163 curated episodes.</strong> A
+          100-episode contributed batch is merged into the tactile corpus,
+          which now spans 55,457 frames across four tasks with reproducible
+          curation from the append-only raw set, openly available on
+          <a href="https://huggingface.co/datasets/Jingyi-Z/sotac" target="_blank" rel="noopener">Hugging Face</a>.</p>
+        </li>
+        <li>
+          <span class="news-date">Aug 2026</span>
+          <p><strong>XLeRobot fully assembled.</strong> The dual-arm mobile
+          manipulator is standing: two SO-101 arms with fin-ray grippers, a
+          camera mast and a mecanum wheel base on a lab cart. Wheel-mount and
+          onboard-compute upgrades are next.</p>
+        </li>
+        <li>
+          <span class="news-date">Aug 2026</span>
+          <p><strong>Reservoir computing manuscript in preparation.</strong>
+          First-author paper on mechanism-anchored modelling of MoS<sub>2</sub>
+          synaptic devices for physical reservoir computing — bridging my
+          device work and learning systems.</p>
+        </li>
+        <li>
+          <span class="news-date">Jul 2026</span>
+          <p><strong>AmazingHand built and tested.</strong> The 3D-printed
+          dexterous hand is assembled and running gesture demos through a bus
+          servo adapter, joining the lab's dexterous-manipulation platform.</p>
+        </li>
         <li>
           <span class="news-date">Jul 2026</span>
           <p><strong>Sim-to-real pipeline running end to end.</strong>
@@ -185,18 +226,6 @@
           manipulation dataset pairing magnetic tactile sensing with RGB and
           proprioception, openly available on
           <a href="https://huggingface.co/datasets/Jingyi-Z/mlxtac" target="_blank" rel="noopener">Hugging Face</a>.</p>
-        </li>
-        <li>
-          <span class="news-date">Jun 2026</span>
-          <p><strong>Tactile ACT ladder: first phases trained.</strong>
-          Baseline and tactile-as-state ACT policies trained across three
-          grasp tasks, with six checkpoints published on Hugging Face.</p>
-        </li>
-        <li>
-          <span class="news-date">May 2026</span>
-          <p><strong>Gripper jaws v2.</strong> Both tactile jaws rebuilt from
-          verified hardware geometry, cutting added fingertip bulk from
-          ~28 mm to ~5 mm.</p>
         </li>
       </ol>
     </div>
@@ -304,15 +333,81 @@
         </p>
       </div>
       <div class="card">
-        <span class="tag ml">Ph.D. work</span>
-        <h3>2D synaptic devices &amp; reservoir computing</h3>
+        <span class="tag hw">New direction</span>
+        <h3>Power-efficient tactile sensing</h3>
         <p>
-          An interfacial-charge-based MoS<sub>2</sub> synaptic transistor with
-          ~10<sup>5</sup> analog switching ratio at ~50 pW programming power,
-          plus a physics-based device simulator used as a physical reservoir —
-          92% on MNIST with a single device's dynamics.
+          Mobile manipulators on battery power can't afford power-hungry
+          tactile arrays — a constraint I hit first-hand on XLeRobot. Building
+          on my low-power device background, I'm exploring high-frequency
+          tactile sensing that embedded robots can actually carry.
         </p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="earlier">
+  <div class="wrap">
+    <h2 class="sec">Earlier research — from atoms to synapses</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag ml">Ph.D. · devices</span>
+        <h3>2D synaptic transistors</h3>
+        <p>
+          My dissertation built atomically thin MoS<sub>2</sub> synaptic
+          transistors that store analog weights through Maxwell&#8209;Wagner
+          interfacial charging in binary oxides — reaching a ~10<sup>5</sup>
+          analog switching ratio at about 50 pW programming power, orders of
+          magnitude below biological synapses. A physics-based compact model
+          captures the charging dynamics and transport.
+          (First-author paper in <em>2D Materials</em>, 2024.)
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag ml">Ph.D. · computing</span>
+        <h3>Physical reservoir computing</h3>
+        <p>
+          One synaptic transistor's intrinsic dynamics can compute: used as a
+          time-multiplexed physical reservoir with only a linear readout, it
+          reaches ~93% on MNIST — and transfers to temporal signals, improving
+          ECG arrhythmia detection by 13 points and industrial fault detection
+          by 17.5 points over no-reservoir baselines. First-author manuscript
+          under review.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag hw">2D materials</span>
+        <h3>Growth, devices &amp; collaborations</h3>
+        <p>
+          Before devices came the atoms: MBE growth of monolayer TMD alloys
+          with RHEED, STM and ARPES characterization at Nanjing University,
+          then a full cleanroom pipeline at CMU — deposition, lithography,
+          etch, measurement. Along the way I contributed to collaborative work
+          on reconfigurable thermal metamaterial pixel arrays
+          (<em>Nature Communications</em>, <em>Nano Letters</em>) and
+          high-mobility tellurium photodetectors.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <h2 class="sec">In the lab</h2>
+    <div class="gallery">
+      <figure>
+        <img src="photos/xlerobot.png" alt="XLeRobot dual-arm mobile manipulator fully assembled on a lab cart" loading="lazy" />
+        <figcaption><strong>XLeRobot, standing.</strong> Dual SO-101 arms with
+        fin-ray grippers, camera mast and mecanum wheel base — the platform for
+        bimanual, contact-rich data collection.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/amazinghand.png" alt="3D-printed AmazingHand dexterous hand making a victory sign next to a human hand" loading="lazy" />
+        <figcaption><strong>First gestures.</strong> The 3D-printed AmazingHand
+        running demos through a bus servo adapter — and returning the victory
+        sign.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -335,6 +430,11 @@
 <section id="publications">
   <div class="wrap">
     <h2 class="sec">Publications</h2>
+
+    <div class="pub">
+      <p>Mechanism-anchored modelling of MoS<sub>2</sub> synaptic devices for efficient physical reservoir computing <span style="background:var(--sage-soft); color:#5c7568; font-size:12px; font-weight:600; border-radius:999px; padding:2px 10px; margin-left:6px;">first author</span> <span style="background:var(--blue-soft); color:#5d7286; font-size:12px; font-weight:600; border-radius:999px; padding:2px 10px; margin-left:4px;">under review</span></p>
+      <p class="venue"><strong>J. Zou</strong>, H. Xie, N. Zhang, Y. Zhong, T. Huang, S. Lin, et al. — under review (2026)</p>
+    </div>
 
     <div class="pub">
       <p>Tunable pixelated graphene based thermal infrared emitter array and its electrothermal characterization</p>
