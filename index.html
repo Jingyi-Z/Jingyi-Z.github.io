@@ -175,6 +175,30 @@
       <ol class="news-list">
         <li>
           <span class="news-date">Sep 2026</span>
+          <p><strong>Four-camera tactile rig calibrated.</strong> The rebuilt
+          SO-101 bench records a wrist camera and an egocentric view that match
+          pi0.5 pretraining, plus two side cameras facing each other across the
+          table for 3D reconstruction. All fixed cameras are calibrated to one
+          shared table frame.</p>
+        </li>
+        <li>
+          <span class="news-date">Sep 2026</span>
+          <p><strong>Tactile policy checkpoints released.</strong> Four ACT
+          variants trained on SoTac with different tactile encoders (MLP,
+          predictive, echo state network, and the last two combined), plus
+          pi0.5 full and LoRA fine-tuned baselines, openly available on
+          <a href="https://huggingface.co/Jingyi-Z" target="_blank" rel="noopener">Hugging Face</a>.</p>
+        </li>
+        <li>
+          <span class="news-date">Sep 2026</span>
+          <p><strong>Tactile dataset visualizer online.</strong> A LeRobot
+          dataset viewer extended for touch shows per-taxel force arrows, a
+          contact timeline and the raw high-rate tactile stream next to the
+          camera views. Try it on
+          <a href="https://huggingface.co/spaces/Jingyi-Z/lerobotac-dataset-visualizer" target="_blank" rel="noopener">Hugging Face Spaces</a>.</p>
+        </li>
+        <li>
+          <span class="news-date">Sep 2026</span>
           <p><strong>SoTac grows to 163 curated episodes.</strong> A
           100-episode contributed batch is merged into the tactile corpus,
           which now spans 55,457 frames across four tasks with reproducible
@@ -207,25 +231,6 @@
           GR00T N1.6 fine-tuned on Isaac Sim demos reaches 50% success in
           simulation from a cloud GPU; real-robot rollouts via a Raspberry Pi
           client expose the sim-to-real gap we're now closing.</p>
-        </li>
-        <li>
-          <span class="news-date">Jul 2026</span>
-          <p><strong>XLeRobot build underway.</strong> The dual-arm mobile
-          manipulator's wheel base is printed and assembled; arms, camera mast
-          and fin-ray grippers are coming off the printer next.</p>
-        </li>
-        <li>
-          <span class="news-date">Jul 2026</span>
-          <p><strong>Dual-Paxini recording unblocked.</strong> Extension
-          cables validated — both 52-taxel fingertips now record in real time
-          through the LeRobot stack.</p>
-        </li>
-        <li>
-          <span class="news-date">Jun 2026</span>
-          <p><strong>MLXTAC released.</strong> A 70-episode contact-rich
-          manipulation dataset pairing magnetic tactile sensing with RGB and
-          proprioception, openly available on
-          <a href="https://huggingface.co/datasets/Jingyi-Z/mlxtac" target="_blank" rel="noopener">Hugging Face</a>.</p>
         </li>
       </ol>
     </div>
