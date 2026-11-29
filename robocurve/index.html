@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Robocurve benchmark tasks | Jingyi Zou</title>
+<meta name="description" content="The simulated two-arm manipulation tasks our team, Carnegie Mellon RoboFab, contributed to the Robocurve Benchmarking Program in November 2026." />
+<style>
+  :root {
+    --bg:#EBECEE; --surface:#F7F7F8; --raised:#FFFFFF; --ink:#16171A; --muted:#63646B; --line:rgba(22,23,26,.14);
+    --accent:#D71019; --accent-ink:#FFFFFF; --shot:#DADBDF;
+    --c-jobs:#D71019; --c-ai:#3D5FB8; --c-soc:#8A8B92; --c-oth:#16171A;
+    --serif:"Iowan Old Style","Charter","Palatino Linotype",Georgia,serif;
+    --sans:"Inter","Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"SF Mono","JetBrains Mono",Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#0F131B; --surface:#141A28; --raised:#162038; --ink:#EFEFEE; --muted:#9AA5BF; --line:rgba(120,145,200,.22);
+    --accent:#5380DF; --accent-ink:#FFFFFF; --shot:#1B2540;
+    --c-jobs:#5380DF; --c-ai:#8FB0F2; --c-soc:#6E7C9E; --c-oth:#EFEFEE; } }
+  :root[data-theme="dark"] {
+    --bg:#0F131B; --surface:#141A28; --raised:#162038; --ink:#EFEFEE; --muted:#9AA5BF; --line:rgba(120,145,200,.22);
+    --accent:#5380DF; --accent-ink:#FFFFFF; --shot:#1B2540;
+    --c-jobs:#5380DF; --c-ai:#8FB0F2; --c-soc:#6E7C9E; --c-oth:#EFEFEE; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:var(--sans); background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
+  a:hover { text-decoration-color:var(--accent); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
+  nav { position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; gap:24px; height:56px; }
+  nav a { text-decoration:none; font-size:14px; color:var(--muted); } nav a:hover { color:var(--ink); }
+  nav .name { font-family:var(--serif); font-size:18px; color:var(--ink); margin-right:auto; }
+  #theme { font:inherit; font-size:13px; cursor:pointer; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:999px; padding:5px 13px; }
+  #theme:hover { border-color:var(--ink); }
+  .col { max-width:720px; margin:0 auto; padding:0 28px; }
+  .hero { padding:64px 0 0; }
+  .kicker { font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+  h1 { font-family:var(--serif); font-weight:500; font-size:clamp(38px,6vw,64px); line-height:1.05; letter-spacing:-.015em; margin-bottom:18px; text-wrap:balance; }
+  .deck { font-family:var(--serif); font-size:22px; line-height:1.45; color:var(--muted); margin-bottom:26px; }
+  .byline { display:flex; flex-wrap:wrap; gap:4px 0; font-size:14px; color:var(--muted); padding:13px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .byline > * + *::before { content:"|"; margin:0 12px; opacity:.5; }
+  .byline span:nth-child(2) { color:var(--ink); font-weight:600; }
+  .lead { max-width:720px; margin:30px auto 0; padding:0 28px; }
+  .lead img, .lead video { width:100%; height:auto; display:block; border-radius:4px; background:var(--shot); }
+  .lead figcaption { font-size:13.5px; color:var(--muted); margin-top:10px; max-width:720px; }
+  .prose { margin-top:34px; }
+  .prose p { font-family:var(--serif); font-size:20px; line-height:1.65; margin-bottom:20px; }
+  section { padding:28px 0 56px; }
+  section.alt { background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding-top:8px; }
+  h2 { font-family:var(--serif); font-weight:500; font-size:30px; letter-spacing:-.01em; margin:48px 0 22px; }
+  .sub { color:var(--muted); font-size:16px; margin:6px 0 22px; }
+  .note p { font-size:17px; line-height:1.7; max-width:720px; margin-top:14px; }
+  .tasks { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:22px; }
+  .task { background:var(--raised); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
+  .shot { position:relative; background:var(--shot); aspect-ratio:20/11; overflow:hidden; }
+  .shot img, .shot video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:var(--shot); }
+  .play { z-index:2; position:absolute; right:12px; bottom:12px; font:inherit; font-size:12.5px; font-weight:600; border:0; cursor:pointer; border-radius:999px; padding:6px 14px 6px 12px; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; gap:7px; }
+  .play::before { content:""; border-left:8px solid currentColor; border-top:5px solid transparent; border-bottom:5px solid transparent; }
+  .play[data-on="1"]::before { border:0; width:8px; height:8px; background:currentColor; }
+  .task .body { padding:18px 20px 18px; display:flex; flex-direction:column; flex:1; }
+  .task h3 { font-family:var(--serif); font-weight:500; font-size:19px; line-height:1.28; margin-bottom:8px; }
+  .by { font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .ins { font-size:14.5px; color:var(--muted); margin-bottom:14px; }
+  .foot { font-size:13px; color:var(--muted); margin-top:auto; padding-top:12px; border-top:1px solid var(--line); }
+  .foot a { color:var(--ink); }
+  footer { padding:56px 0 72px; color:var(--muted); font-size:13.5px; } footer p { max-width:720px; }
+  @media (max-width:860px) { nav a.hide { display:none; } }
+  @media (max-width:520px) { .wrap { padding:0 16px; } .col, .lead { padding:0 16px; } .hero { padding:40px 0 0; } .deck { font-size:19px; } .prose p { font-size:18px; } .tasks { grid-template-columns:1fr; } h2 { font-size:26px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="../">Zouki</a>
+    <a class="hide" href="#robofab">RoboFab tasks</a>
+    <a class="hide" href="#tasks">Everyday tasks</a>
+    <a class="hide" href="#program">The program</a>
+    <button id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+  </div>
+</nav>
+
+<article class="story">
+  <header class="hero">
+    <div class="col">
+      <p class="kicker">RoboFab</p>
+      <h1>Can a robot work in a fab?</h1>
+      <p class="deck">Our group wrote twelve steps of device fabrication as tasks for a two-arm robot. The robot policy we tested completed none of them.</p>
+      <p class="byline"><time datetime="2026-11-28">November 28, 2026</time><span>By Jingyi Zou</span><span>Carnegie Mellon University</span></p>
+    </div>
+  </header>
+  <figure class="lead">
+    <video id="leadv" autoplay muted loop playsinline poster="img/lead.jpg" width="1280" height="704" aria-label="Two robot arms load a wafer onto a spin coater in simulation">
+      <source src="vid/lead.mp4" type="video/mp4">
+    </video>
+    <figcaption>The scripted demonstration loads a wafer onto a spin coater with tweezers and an aligner, without touching the wafer's top. Simulation, shown at three times real speed.</figcaption>
+  </figure>
+  <div class="col prose">
+    <p>We make sensors in a cleanroom and test them on robot arms. Nearly every step in between is still done by hand: moving a wafer with tweezers, loading a photomask, pushing sample boats into a furnace, zeroing a gauge before a measurement.</p>
+    <p>RoboFab is our set of robot tasks taken from that work. We wrote twelve of those steps for a two-arm robot, with the rules a person in the lab follows. Tweezers touch a wafer only at its edge. The chrome side of a mask faces down. A robot that breaks a rule scores zero, because in the lab the sample would be lost.</p>
+    <p>Each task has a scripted demonstration that completes it. Dream-1, the robot policy we tested, completes none.</p>
+  </div>
+</article>
+
+<section id="robofab">
+  <div class="wrap">
+    <h2>In the cleanroom</h2>
+    <div class="tasks">
+      <article class="task">
+        <div class="shot"><img src="img/wafer-coat.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/wafer-coat.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Load a wafer onto a spin coater&#x27;s chuck with tweezers and a wafer aligner</h3>
+          <p class="ins">Use the tweezers to move the wafer from its stand into the aligner&#x27;s pocket. Then hold the spin coater&#x27;s lid open, use the aligner to set the wafer centred on the chuck, take the aligner out and let the lid close. Never touch the wafer&#x27;s top or hold the wafer with the gripper.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/wafer-coat" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/mask-load.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/mask-load.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Swap the layer 1 chrome mask for layer 2 on a mask aligner&#x27;s holder, chrome side down</h3>
+          <p class="ins">Swap the mask on the holder for the LAYER 2 mask, chrome side down against the stops, and leave the mask vacuum on.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/mask-load" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/wafer-case.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/wafer-case.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Put a baked wafer from the hotplate into a twist-lock single-wafer carrier</h3>
+          <p class="ins">Using the tweezers, move the wafer from the hotplate into the single-wafer carrier, pattern side up, and lock the carrier (it locks counterclockwise).</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/wafer-case" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/wafer-mount.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/wafer-mount.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Mount the n-type (100) wafer on a dicing-tape mounter, told apart from look-alikes only by its flats</h3>
+          <p class="ins">Using the tweezers, mount the n-type (100) wafer on the tape mounter&#x27;s chuck so its back can be taped, centred with its primary flat towards the frame&#x27;s flat side, and turn the wafer vacuum on.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/wafer-mount" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/tube-furnace-load.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/tube-furnace-load.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Load three sample boats into their zones in a tube furnace with a push rod, then stopper the tube&#x27;s inlet end</h3>
+          <p class="ins">Load the boats for CVD: yellow precursor 1 just inside the furnace&#x27;s upstream end, white precursor 2 under the thermocouple, the substrate 50 to 80 mm downstream of it; rack the rod, centre the tube and stopper its inlet end.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/tube-furnace-load" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/vacuum-desiccator.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/vacuum-desiccator.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Load a sample into a vacuum desiccator and pump it back down</h3>
+          <p class="ins">Put the sample vial on the dark ring inside the vacuum desiccator, then leave the desiccator back under vacuum, at -90 kPa or lower, with its stopcock shut and the pump off. Don&#x27;t blow the powder inside about.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/vacuum-desiccator" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+    </div>
+    <h2>At the metrology bench</h2>
+    <div class="tasks">
+      <article class="task">
+        <div class="shot"><img src="img/microscope-focus.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/microscope-focus.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Centre a microscope slide&#x27;s alignment cross and focus it sharply with the stage and focus knobs</h3>
+          <p class="ins">Centre the crossing of the slide&#x27;s two scales in the microscope&#x27;s field of view and focus it sharply; the camera image is on the monitor.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 refused the run. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/microscope-focus" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/dial-comparator-sort.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/dial-comparator-sort.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Zero a dial comparator on a gauge block, then measure and sort three spacers</h3>
+          <p class="ins">Zero the dial on the master block by turning its bezel, put the master back on its yellow MASTER area, then measure each spacer under the dial and sort it: within 25.00 +- 0.02 mm into ACCEPT, otherwise into REJECT.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/dial-comparator-sort" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/caliper-measure.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/caliper-measure.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Measure a pin&#x27;s diameter with a hand-held digital caliper, then put the caliper back on its rest</h3>
+          <p class="ins">Measure the standing aluminium pin&#x27;s diameter with the digital caliper, held in one hand off the bench: both jaws just touching the pin, not squeezed, so the display shows its diameter. Then lay the caliper back on its rest and move both hands away.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/caliper-measure" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/analytical-balance.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/analytical-balance.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Weigh out 1.00 g of granules on an analytical balance with a draft shield</h3>
+          <p class="ins">Weigh out 1.00 g of the orange granules into the weighing boat on the analytical balance. Slide the balance&#x27;s glass top door open by its dark handle, put the empty weighing boat in the middle of the pan and slide the door shut. Press the green TARE key, so the display reads 0.00 with the empty boat on the pan. Open the door again and pour granules from the vial into the boat, a little at a time, until the display reads 1.00 g. Then slide the door shut. Do not spill granules, and do not press TARE again once granules are in the boat.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/analytical-balance" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+    </div>
+    <h2>In the workshop</h2>
+    <div class="tasks">
+      <article class="task">
+        <div class="shot"><img src="img/x2d-plate-flex.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/x2d-plate-flex.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Flex a 3D printer&#x27;s build plate with both hands to pop a printed robot part free, without kinking it</h3>
+          <p class="ins">Get the printed part off the build plate and into the bin: flex the plate by its side edges until the part pops free, and leave the plate flat on its stand.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/x2d-plate-flex" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/bench-vise.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/bench-vise.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Clamp a printed part in a vise at a marked height</h3>
+          <p class="ins">Clamp the orange printed part upright and tight in the vise, with the black line round it level with the tops of the jaws.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/bench-vise" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="tasks" class="alt">
+  <div class="wrap">
+    <h2>Everyday and workplace tasks</h2>
+    <div class="tasks">
+      <article class="task">
+        <div class="shot"><img src="img/wheelchair-transfer-prep.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/wheelchair-transfer-prep.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Ready a free-rolling wheelchair for a transfer: both wheel locks on, both footrests swung aside</h3>
+          <p class="ins">Get the wheelchair ready for a transfer: lock both wheels and swing both footrests out of the way, without letting the chair roll.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/wheelchair-transfer-prep" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/steam-well-bar-pan.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/steam-well-bar-pan.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Fit an adaptor bar across a countertop food warmer&#x27;s well, then hang a quarter pan of macaroni and cheese on it</h3>
+          <p class="ins">Seat the adaptor bar across the food warmer&#x27;s well with both hands, then hang the 1/4-size steam table pan of macaroni and cheese in the far half of the well with one long edge on the bar and the other on the far rim, keeping the pan level.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/steam-well-bar-pan" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/lobby-dustpan-empty.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/lobby-dustpan-empty.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Empty an upright lobby dustpan into a wastebasket and park it on its mark</h3>
+          <p class="ins">Empty the sweepings (paper ball, bottle cap, folded card, tape core) from the upright lobby dustpan into the wastebasket, then stand the dustpan back on its floor mark with its handle upright.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/lobby-dustpan-empty" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/plate-flip-omelet.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/plate-flip-omelet.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Turn a whole omelet over with a dinner plate</h3>
+          <p class="by">Built by Yaqing Shen</p><p class="ins">Use the plate to turn the whole omelet over. Slide it back into the skillet, browned side up, and set the skillet down.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/plate-flip-omelet" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/microwave-turntable.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/microwave-turntable.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Reinstall a microwave turntable after cleaning</h3>
+          <p class="by">Built by Yuzhou Wang</p><p class="ins">Reinstall the microwave turntable after cleaning. Place the roller ring in its track, seat the clear tray on the three-lobed drive cup, and place the orange mug off center. Withdraw the grippers, close the door and press the green Start button. Let the marked tray and mug make one continuous turn together.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/microwave-turntable" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/glovebox-filter.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/glovebox-filter.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Replace the cabin air filter behind a car&#x27;s glove box</h3>
+          <p class="ins">Replace the passenger-side cabin air filter element behind the glove box with the new one.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/glovebox-filter" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/french-press.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/french-press.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Fit, plunge, and turn the safety lid closed on a filled French press</h3>
+          <p class="ins">Fit the plunger lid onto the French press carafe with the safety lid turned to close the pour spout, and press the plunger all the way down.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/french-press" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/coffee-filter-swing-basket.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/coffee-filter-swing-basket.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Load a reusable coffee filter into a swivel brew basket and fold its bail flat</h3>
+          <p class="ins">Load the reusable coffee filter into the coffee maker&#x27;s filter basket and close the filter basket holder.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/coffee-filter-swing-basket" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/sim-tray-eject.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/sim-tray-eject.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Pop a phone&#x27;s SIM tray out with the eject pin and put the pin back in its holder</h3>
+          <p class="ins">Pop the SIM tray out of the phone with the eject tool, then stand the tool back in its foam block.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/sim-tray-eject" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+      <article class="task">
+        <div class="shot"><img src="img/three-device-charging.jpg" alt="Starting layout of the task" loading="lazy" width="720" height="396"><button class="play" data-vid="vid/three-device-charging.mp4">Play demo</button></div>
+        <div class="body">
+          <h3>Charge a phone, watch and earbuds case on a three-in-one stand</h3>
+          <p class="by">Built by Yaqing Shen</p><p class="ins">Place the phone, watch and closed earbuds case on their respective charging positions. All three must remain charging after release, with their charging indicators visible to a camera. Keep the charging stand within 5 mm and 5 degrees of its starting pose.</p>
+          <p class="foot">Scripted demo reaches 1.0. Dream-1 scores 0.0. <a href="https://github.com/robocurve/benchmark-tasks/tree/main/tasks/three-device-charging" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <h2>The program</h2>
+    <div class="note">
+      <p>These tasks were built for <a href="https://github.com/robocurve/benchmark-tasks" target="_blank" rel="noopener">Robocurve's open benchmarking program</a> in November 2026. It asked 88 teams to write simulated tasks for a two-arm robot and accepted 569 of more than 4,000. Our team, Carnegie Mellon RoboFab, contributed 22 of them, the eighth highest count. Robocurve plans to run the accepted tasks on real robots.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Task code and scoring are public in <a href="https://github.com/robocurve/benchmark-tasks" target="_blank" rel="noopener">robocurve/benchmark-tasks</a>. Program and team counts are from Robocurve's results announcement of November 26, 2026. A joint paper with the participating teams is in preparation.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('theme');
+    function current() { return root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+    function label() { btn.textContent = current() === 'dark' ? 'Light' : 'Dark'; }
+    try { var s = localStorage.getItem('rc-theme'); if (s) root.dataset.theme = s; } catch (e) {}
+    label();
+    btn.addEventListener('click', function () {
+      var t = current() === 'dark' ? 'light' : 'dark'; root.dataset.theme = t;
+      try { localStorage.setItem('rc-theme', t); } catch (e) {}
+      label();
+    });
+    var lv = document.getElementById('leadv');
+    if (lv) {
+      var swap = function () { if (!lv.parentNode) return; var im = new Image(); im.alt = lv.getAttribute('aria-label'); im.width = 1280; im.height = 704; im.src = 'img/lead.webp'; lv.parentNode.replaceChild(im, lv); };
+      lv.addEventListener('error', swap, true);
+      var src = lv.querySelector('source'); if (src) src.addEventListener('error', swap);
+      setTimeout(function () { if (lv.parentNode && lv.readyState < 2) swap(); }, 6000);
+    }
+    document.querySelectorAll('.play').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var shot = b.parentNode, v = shot.querySelector('video');
+        if (v) { v.remove(); b.dataset.on = '0'; b.textContent = 'Play demo'; return; }
+        v = document.createElement('video');
+        v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.controls = false;
+        v.onerror = function () { v.remove(); b.dataset.on = '0'; b.textContent = 'Demo unavailable'; };
+        v.src = b.dataset.vid; shot.insertBefore(v, b);
+        b.dataset.on = '1'; b.textContent = 'Show start';
+        var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      });
+    });
+  })();
+</script>
+</body>
+</html>
