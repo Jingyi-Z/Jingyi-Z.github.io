@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Jingyi Zou — Robotics & Tactile Sensing</title>
+<title>Jingyi Zou | Robotics & Tactile Sensing</title>
 <meta name="description" content="Jingyi Zou — robotics researcher working on tactile sensing, robot learning, and contact-rich manipulation." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316171A'/%3E%3Cpath d='M19 21 H45 L19 43 H45' fill='none' stroke='%23f4f3ef' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='21' r='4.2' fill='%23f4f3ef'/%3E%3Ccircle cx='45' cy='43' r='5.2' fill='%23D71019' stroke='%23f4f3ef' stroke-width='2'/%3E%3C/svg%3E" />
 <style>
@@ -45,6 +45,8 @@
              letter-spacing: -.015em; margin-bottom: 22px; text-wrap: balance; }
   .hero h1 span { color: var(--accent); }
   .hero p.lead { font-family: var(--serif); font-size: 20px; line-height: 1.6; color: var(--ink); }
+  .hero p.lead + p.lead { margin-top: 14px; }
+  .hero .links a.cv { color: var(--ink); font-weight: 600; }
   .hero .links { margin-top: 26px; padding: 13px 0; display: flex; flex-wrap: wrap; gap: 6px 22px;
                  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .hero .links a { font-size: 14px; color: var(--soft); text-decoration: none; }
@@ -60,6 +62,13 @@
   .feature .go { margin-top: 16px; font-size: 14px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .feature:hover .go { text-decoration-color: var(--accent); }
 
+  .updates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; grid-auto-flow: dense; }
+  .updates .feature { grid-column: 1 / -1; }
+  .updates .feature.text { grid-column: auto; display: block; }
+  .updates .feature h3 { font-size: 24px; }
+  .updates .feature.text h3 { font-size: 20px; }
+  .updates .feature p a { color: var(--ink); }
+  .updates .feature img { max-height: 300px; }
   section { padding: 34px 0; }
   h2.sec { font-family: var(--serif); font-weight: 500; font-size: 30px; letter-spacing: -.01em; margin-bottom: 20px; }
 
@@ -109,6 +118,7 @@
   @media (max-width: 760px) {
     nav a:not(.name):not(.zouki) { display: none; }
     .feature { grid-template-columns: 1fr; }
+    .updates { grid-template-columns: 1fr; }
     .zouki-banner a.btn { margin-left: 0; }
     .news-list li { grid-template-columns: 1fr; gap: 2px; }
     .hero p.lead { font-size: 18px; }
@@ -122,9 +132,7 @@
   <div class="wrap">
     <a class="name" href="#">Zouki</a>
     <a href="#news">News</a>
-    <a href="#about">About</a>
     <a href="#research">Research</a>
-    <a href="#earlier">Earlier research</a>
     <a href="#lab">In the lab</a>
     <a href="#publications">Publications</a>
     <a href="#contact">Contact</a>
@@ -137,14 +145,17 @@
   <div class="wrap">
     <h1>Robots that <span>feel</span> what they touch.</h1>
     <p class="lead">
-      I'm Jingyi Zou (she/her), a researcher at Carnegie Mellon University's
-      School of Computer Science working on tactile sensing and robot
-      learning — building fingertip sensors, contact-rich manipulation
-      datasets, and policies that use touch, from real hardware to
-      simulation. I lead a physical AI team spanning two CMU research groups,
-      the labs of Prof. Xu Zhang and Prof. Min Xu. My Ph.D. work built
-      atomically thin synaptic devices for neuromorphic computing; now I'm
-      teaching robots to feel.
+      I'm Jingyi Zou, a postdoctoral research fellow at Carnegie Mellon
+      University's School of Computer Science. I work on tactile sensing and
+      robot learning: fingertip sensors for low-cost robot arms, contact-rich
+      manipulation datasets, and policies that use touch. I lead a physical
+      AI team across the labs of Prof. Xu Zhang and Prof. Min Xu.
+    </p>
+    <p class="lead">
+      I received my Ph.D. in Electrical and Computer Engineering from
+      Carnegie Mellon in 2025, where I developed atomically thin
+      MoS<sub>2</sub> synaptic transistors for neuromorphic computing. Before
+      that I studied physics at Nanjing University.
     </p>
     <div class="links">
       <a href="https://github.com/Jingyi-Z" target="_blank" rel="noopener">GitHub</a>
@@ -152,133 +163,75 @@
       <a href="https://scholar.google.com/citations?user=lxYhBAUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
       <a href="https://www.linkedin.com/in/jingyi-z/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:jingyizou01@gmail.com">Email</a>
+      <a class="cv" href="cv/">CV</a>
+      <a class="cv" href="cv/Jingyi_Zou_CV.pdf" download>Download CV ↓</a>
     </div>
   </div>
 </header>
 
-<section>
-  <div class="wrap">
-    <a class="feature" href="robocurve/">
-      <img src="robocurve/img/lead.jpg" alt="Two robot arms at a simulated bench with a spin coater, a wafer and tweezers" width="1280" height="549" />
-      <div class="txt">
-        <span class="kicker">RoboFab</span>
-        <h3>Can a robot work in a fab?</h3>
-        <p>Our group wrote twelve steps of device fabrication as tasks for a two-arm robot. The robot policy we tested completed none of them.</p>
-        <span class="go">Read the report</span>
-      </div>
-    </a>
-  </div>
-</section>
-
 <section id="news">
   <div class="wrap">
     <h2 class="sec">Recent updates</h2>
-    <div class="card">
-      <ol class="news-list">
-        <li>
-          <span class="news-date">Nov 2026</span>
-          <p><strong>22 robot tasks accepted into the Robocurve benchmark.</strong>
-          Our team, Carnegie Mellon RoboFab, contributed 22 simulated two-arm
-          tasks, twelve of them taken from device fabrication.
-          <a href="robocurve/">Read the report</a>.</p>
-        </li>
-        <li>
-          <span class="news-date">Oct 2026</span>
-          <p><strong>Tactile plugins listed in the LeRobot docs.</strong>
-          <code>lerobot-camera-paxini</code> exposes Paxini PX-6AX GEN3 tactile
-          sensors as LeRobot cameras, covering every variant from 9 to 239
-          taxels, and <code>lerobot-robot-so101-paxini</code> adds them to the
-          SO-101 arm. Both are on PyPI
-          (<a href="https://pypi.org/project/lerobot-camera-paxini/" target="_blank" rel="noopener">camera</a>,
-          <a href="https://pypi.org/project/lerobot-robot-so101-paxini/" target="_blank" rel="noopener">robot</a>)
-          and listed in the
-          <a href="https://huggingface.co/docs/lerobot/main/en/third_party_sensors" target="_blank" rel="noopener">LeRobot third-party sensors page</a>.
-          Source on <a href="https://github.com/Jingyi-Z/lerobot-paxini" target="_blank" rel="noopener">GitHub</a>.</p>
-        </li>
-        <li>
-          <span class="news-date">Sep 2026</span>
-          <p><strong>Four-camera tactile rig calibrated.</strong> The rebuilt
-          SO-101 bench records a wrist camera and an egocentric view that match
-          pi0.5 pretraining, plus two side cameras facing each other across the
-          table for 3D reconstruction. All fixed cameras are calibrated to one
-          shared table frame.</p>
-        </li>
-        <li>
-          <span class="news-date">Sep 2026</span>
-          <p><strong>Tactile policy checkpoints released.</strong> Four ACT
-          variants trained on SoTac with different tactile encoders (MLP,
-          predictive, echo state network, and the last two combined), plus
-          pi0.5 full and LoRA fine-tuned baselines, openly available on
-          <a href="https://huggingface.co/Jingyi-Z" target="_blank" rel="noopener">Hugging Face</a>.</p>
-        </li>
-        <li>
-          <span class="news-date">Sep 2026</span>
-          <p><strong>Tactile dataset visualizer online.</strong> A LeRobot
-          dataset viewer extended for touch shows per-taxel force arrows, a
-          contact timeline and the raw high-rate tactile stream next to the
-          camera views. Try it on
-          <a href="https://huggingface.co/spaces/Jingyi-Z/lerobotac-dataset-visualizer" target="_blank" rel="noopener">Hugging Face Spaces</a>.</p>
-        </li>
-        <li>
-          <span class="news-date">Sep 2026</span>
-          <p><strong>SoTac grows to 163 curated episodes.</strong> A
-          100-episode contributed batch is merged into the tactile corpus,
-          which now spans 55,457 frames across four tasks with reproducible
-          curation from the append-only raw set, openly available on
-          <a href="https://huggingface.co/datasets/Jingyi-Z/sotac" target="_blank" rel="noopener">Hugging Face</a>.</p>
-        </li>
-        <li>
-          <span class="news-date">Aug 2026</span>
-          <p><strong>XLeRobot fully assembled.</strong> The dual-arm mobile
-          manipulator is standing: two SO-101 arms with fin-ray grippers, a
-          camera mast and a mecanum wheel base on a lab cart. Wheel-mount and
-          onboard-compute upgrades are next.</p>
-        </li>
-        <li>
-          <span class="news-date">Aug 2026</span>
-          <p><strong>Reservoir computing manuscript in preparation.</strong>
-          First-author paper on mechanism-anchored modelling of MoS<sub>2</sub>
-          synaptic devices for physical reservoir computing — bridging my
-          device work and learning systems.</p>
-        </li>
-      </ol>
+    <div class="updates">
+    <a class="feature" href="robocurve/">
+      <img src="robocurve/img/lead.jpg" alt="Two robot arms at a simulated bench with a spin coater, a wafer and tweezers" loading="lazy" />
+      <div class="txt">
+        <span class="kicker">Nov 2026</span>
+        <h3>22 robot tasks accepted into the Robocurve benchmark</h3>
+        <p>Our team, Carnegie Mellon RoboFab, contributed 22 simulated two-arm tasks, twelve of them taken from device fabrication.</p>
+        <span class="go">Read the report</span>
+      </div>
+    </a>
+    <div class="feature text">
+      <div class="txt">
+        <span class="kicker">Oct 2026</span>
+        <h3>Tactile plugins listed in the LeRobot docs</h3>
+        <p><code>lerobot-camera-paxini</code> exposes Paxini PX-6AX GEN3 tactile sensors as LeRobot cameras, covering every variant from 9 to 239 taxels, and <code>lerobot-robot-so101-paxini</code> adds them to the SO-101 arm. Both are on PyPI (<a href="https://pypi.org/project/lerobot-camera-paxini/" target="_blank" rel="noopener">camera</a>, <a href="https://pypi.org/project/lerobot-robot-so101-paxini/" target="_blank" rel="noopener">robot</a>) and listed in the <a href="https://huggingface.co/docs/lerobot/main/en/third_party_sensors" target="_blank" rel="noopener">LeRobot third-party sensors page</a>. Source on <a href="https://github.com/Jingyi-Z/lerobot-paxini" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap">
-    <h2 class="sec">About</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="tag data">Education</span>
-        <h3>Carnegie Mellon University</h3>
-        <p>
-          Ph.D., Electrical and Computer Engineering (2025).<br />
-          Advisor: Prof. Xu Zhang. Dissertation on atomically thin 2D synaptic
-          devices for power-efficient neuromorphic computing.
-        </p>
+    <div class="feature text">
+      <div class="txt">
+        <span class="kicker">Sep 2026</span>
+        <h3>Four-camera tactile rig calibrated</h3>
+        <p>The rebuilt SO-101 bench records a wrist camera and an egocentric view that match pi0.5 pretraining, plus two side cameras facing each other across the table for 3D reconstruction. All fixed cameras are calibrated to one shared table frame.</p>
       </div>
-      <div class="card">
-        <span class="tag data">Education</span>
-        <h3>Nanjing University</h3>
-        <p>
-          B.S., Physics — Condensed Matter Physics (2019).<br />
-          MBE growth and characterization of monolayer TMD alloys in the MBE
-          Lab with Prof. Yi Zhang.
-        </p>
+    </div>
+    <div class="feature text">
+      <div class="txt">
+        <span class="kicker">Sep 2026</span>
+        <h3>Tactile policy checkpoints released</h3>
+        <p>Four ACT variants trained on SoTac with different tactile encoders (MLP, predictive, echo state network, and the last two combined), plus pi0.5 full and LoRA fine-tuned baselines, openly available on <a href="https://huggingface.co/Jingyi-Z" target="_blank" rel="noopener">Hugging Face</a>.</p>
       </div>
-      <div class="card">
-        <span class="tag hw">Along the way</span>
-        <h3>From atoms to robots</h3>
-        <p>
-          Spintronics at UCLA's Device Research Lab (CSST program, Prof. Kang
-          L. Wang), X-ray optics at the Institute of High Energy Physics, and
-          two semesters as TA for CMU's Memory Devices and Micro/Nano Systems
-          Fabrication courses. Cleanroom-trained hands turn out to be good at
-          building grippers.
-        </p>
+    </div>
+    <div class="feature text">
+      <div class="txt">
+        <span class="kicker">Sep 2026</span>
+        <h3>Tactile dataset visualizer online</h3>
+        <p>A LeRobot dataset viewer extended for touch shows per-taxel force arrows, a contact timeline and the raw high-rate tactile stream next to the camera views. Try it on <a href="https://huggingface.co/spaces/Jingyi-Z/lerobotac-dataset-visualizer" target="_blank" rel="noopener">Hugging Face Spaces</a>.</p>
       </div>
+    </div>
+    <div class="feature text">
+      <div class="txt">
+        <span class="kicker">Sep 2026</span>
+        <h3>SoTac grows to 163 curated episodes</h3>
+        <p>A 100-episode contributed batch is merged into the tactile corpus, which now spans 55,457 frames across four tasks with reproducible curation from the append-only raw set, openly available on <a href="https://huggingface.co/datasets/Jingyi-Z/sotac" target="_blank" rel="noopener">Hugging Face</a>.</p>
+      </div>
+    </div>
+    <div class="feature">
+      <img src="photos/xlerobot.png" alt="XLeRobot dual-arm mobile manipulator on a lab cart" loading="lazy" />
+      <div class="txt">
+        <span class="kicker">Aug 2026</span>
+        <h3>XLeRobot fully assembled</h3>
+        <p>The dual-arm mobile manipulator is standing: two SO-101 arms with fin-ray grippers, a camera mast and a mecanum wheel base on a lab cart. Wheel-mount and onboard-compute upgrades are next.</p>
+      </div>
+    </div>
+    <div class="feature text">
+      <div class="txt">
+        <span class="kicker">Aug 2026</span>
+        <h3>Reservoir computing manuscript in preparation</h3>
+        <p>First-author paper on mechanism-anchored modelling of MoS<sub>2</sub> synaptic devices for physical reservoir computing, bridging my device work and learning systems.</p>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -302,7 +255,7 @@
         <h3>MLXTAC</h3>
         <p>
           A contact-rich manipulation dataset pairing single-taxel magnetic
-          tactile sensing with wrist and top RGB and proprioception — 70
+          tactile sensing with wrist and top RGB and proprioception, 70
           episodes of grasping and pick-and-place, openly released.
         </p>
         <a class="more" href="https://huggingface.co/datasets/Jingyi-Z/mlxtac" target="_blank" rel="noopener">Dataset ↗</a>
@@ -312,8 +265,8 @@
         <h3>Tactile policy learning</h3>
         <p>
           Measuring how touch improves manipulation policies by climbing a
-          ladder of tactile integrations in ACT and Pi0.5 — from baseline to
-          tactile-as-state to learned encoders — in a policy-agnostic fork of
+          ladder of tactile integrations in ACT and Pi0.5, from baseline to
+          tactile-as-state to learned encoders, in a policy-agnostic fork of
           LeRobot.
         </p>
         <a class="more" href="https://github.com/Jingyi-Z/lerobotac/tree/hall-sensor" target="_blank" rel="noopener">Code ↗</a>
@@ -324,13 +277,13 @@
         <p>
           An end-to-end imitation-learning pipeline: Isaac Sim tasks and demos,
           GR00T fine-tuning on a cloud GPU, and deployment to a real SO-101
-          through a Raspberry Pi robot client — now working on closing the
+          through a Raspberry Pi robot client, now working on closing the
           sim-to-real gap.
         </p>
       </div>
       <div class="card">
         <span class="tag hw">Platform</span>
-        <h3>XLeRobot — dual-arm mobile manipulator</h3>
+        <h3>XLeRobot dual-arm mobile manipulator</h3>
         <p>
           A low-cost dual-arm, mobile SO-101 platform with fin-ray grippers and
           VR teleoperation, built for bimanual, contact-rich data collection
@@ -351,55 +304,9 @@
         <h3>Power-efficient tactile sensing</h3>
         <p>
           Mobile manipulators on battery power can't afford power-hungry
-          tactile arrays — a constraint I hit first-hand on XLeRobot. Building
+          tactile arrays, a constraint I hit first-hand on XLeRobot. Building
           on my low-power device background, I'm exploring high-frequency
           tactile sensing that embedded robots can actually carry.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="earlier">
-  <div class="wrap">
-    <h2 class="sec">Earlier research — from atoms to synapses</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="tag ml">Ph.D. · devices</span>
-        <h3>2D synaptic transistors</h3>
-        <p>
-          My dissertation built atomically thin MoS<sub>2</sub> synaptic
-          transistors that store analog weights through Maxwell&#8209;Wagner
-          interfacial charging in binary oxides — reaching a ~10<sup>5</sup>
-          analog switching ratio at about 50 pW programming power, orders of
-          magnitude below biological synapses. A physics-based compact model
-          captures the charging dynamics and transport.
-          (First-author paper in <em>2D Materials</em>, 2024.)
-        </p>
-      </div>
-      <div class="card">
-        <span class="tag ml">Ph.D. · computing</span>
-        <h3>Physical reservoir computing</h3>
-        <p>
-          One synaptic transistor's intrinsic dynamics can compute: used as a
-          time-multiplexed physical reservoir with only a linear readout, it
-          reaches ~93% on MNIST — and transfers to temporal signals, improving
-          ECG arrhythmia detection by 13 points and industrial fault detection
-          by 17.5 points over no-reservoir baselines. First-author manuscript
-          under review.
-        </p>
-      </div>
-      <div class="card">
-        <span class="tag hw">2D materials</span>
-        <h3>Growth, devices &amp; collaborations</h3>
-        <p>
-          Before devices came the atoms: MBE growth of monolayer TMD alloys
-          with RHEED, STM and ARPES characterization at Nanjing University,
-          then a full cleanroom pipeline at CMU — deposition, lithography,
-          etch, measurement. Along the way I contributed to collaborative work
-          on reconfigurable thermal metamaterial pixel arrays
-          (<em>Nature Communications</em>, <em>Nano Letters</em>) and
-          high-mobility tellurium photodetectors.
         </p>
       </div>
     </div>
@@ -413,13 +320,13 @@
       <figure>
         <img src="photos/xlerobot.png" alt="XLeRobot dual-arm mobile manipulator fully assembled on a lab cart" loading="lazy" />
         <figcaption><strong>XLeRobot, standing.</strong> Dual SO-101 arms with
-        fin-ray grippers, camera mast and mecanum wheel base — the platform for
+        fin-ray grippers, camera mast and mecanum wheel base, the platform for
         bimanual, contact-rich data collection.</figcaption>
       </figure>
       <figure>
         <img src="photos/amazinghand.png" alt="3D-printed AmazingHand dexterous hand making a victory sign next to a human hand" loading="lazy" />
         <figcaption><strong>First gestures.</strong> The 3D-printed AmazingHand
-        running demos through a bus servo adapter — and returning the victory
+        running demos through a bus servo adapter, and returning the victory
         sign.</figcaption>
       </figure>
     </div>
@@ -431,10 +338,9 @@
     <div class="zouki-banner">
       <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16171A"/><path d="M19 21 H45 L19 43 H45" fill="none" stroke="#EFEFEE" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="21" r="4.2" fill="#8aa394"/><circle cx="45" cy="43" r="5.2" fill="#c39a7a" stroke="#EFEFEE" stroke-width="2"/></svg>
       <div>
-        <h3>Zouki — my research workbench</h3>
-        <p>I built (well, vibe-coded) an AI-assisted workbench that tracks my projects and writes my progress reports. The updates above come from it. Want to help with something? Check the open quests.</p>
+        <h3>Zouki, my research workbench</h3>
+        <p>An AI-assisted workbench I built to track my projects and write my progress reports. The updates on this page come from it. Want to help with something? Check the open quests.</p>
       </div>
-      <!-- TODO: replace with your deployed Zouki URL after deployment (both links) -->
       <a class="btn" href="https://zouki-gnhh.onrender.com">Open Zouki ↗</a>
       <a class="btn ghost" href="https://zouki-gnhh.onrender.com/q">Quest board ↗</a>
     </div>
@@ -447,69 +353,69 @@
 
     <div class="pub">
       <p>Mechanism-anchored modelling of MoS<sub>2</sub> synaptic devices for efficient physical reservoir computing <span style="background:var(--sage-soft); color:#5c7568; font-size:12px; font-weight:600; border-radius:999px; padding:2px 10px; margin-left:6px;">first author</span> <span style="background:var(--blue-soft); color:#5d7286; font-size:12px; font-weight:600; border-radius:999px; padding:2px 10px; margin-left:4px;">under review</span></p>
-      <p class="venue"><strong>J. Zou</strong>, H. Xie, N. Zhang, Y. Zhong, T. Huang, S. Lin, et al. — under review (2026)</p>
+      <p class="venue"><strong>J. Zou</strong>, H. Xie, N. Zhang, Y. Zhong, T. Huang, S. Lin, et al., under review (2026)</p>
     </div>
 
     <div class="pub">
       <p>Tunable pixelated graphene based thermal infrared emitter array and its electrothermal characterization</p>
-      <p class="venue">Y. Zhong, X. Liu, Z. Wang, <strong>J. Zou</strong>, T. Huang, S. Lin, et al. — Journal of Quantitative Spectroscopy and Radiative Transfer, 109817 (2026)</p>
+      <p class="venue">Y. Zhong, X. Liu, Z. Wang, <strong>J. Zou</strong>, T. Huang, S. Lin, et al., Journal of Quantitative Spectroscopy and Radiative Transfer, 109817 (2026)</p>
     </div>
 
     <div class="pub">
       <p>Electrically programmable pixelated coherent mid-infrared thermal emission</p>
-      <p class="venue">X. Liu, Y. Zhong, Z. Wang, T. Huang, S. Lin, <strong>J. Zou</strong>, et al. — Nature Communications 16, 1665 (2025)</p>
+      <p class="venue">X. Liu, Y. Zhong, Z. Wang, T. Huang, S. Lin, <strong>J. Zou</strong>, et al., Nature Communications 16, 1665 (2025)</p>
     </div>
 
     <div class="pub">
       <p>Reconfigurable Integrated High-Speed Thermal Metamaterial Pixel Arrays</p>
-      <p class="venue">Y. Zhong, X. Liu, Z. Wang, T. Huang, <strong>J. Zou</strong>, S. Lin, et al. — Nano Letters 25 (33), 12712–12718 (2025)</p>
+      <p class="venue">Y. Zhong, X. Liu, Z. Wang, T. Huang, <strong>J. Zou</strong>, S. Lin, et al., Nano Letters 25 (33), 12712–12718 (2025)</p>
     </div>
 
     <div class="pub">
       <p>Reconfigurable Ultrafast Thermal Metamaterial Pixel Arrays by Dual-Gate Graphene Transistors
         <a href="https://arxiv.org/abs/2506.04372" target="_blank" rel="noopener">arXiv:2506.04372</a></p>
-      <p class="venue">Y. Zhong, X. Liu, Z. Wang, T. Huang, <strong>J. Zou</strong>, S. Lin, et al. — preprint (2025)</p>
+      <p class="venue">Y. Zhong, X. Liu, Z. Wang, T. Huang, <strong>J. Zou</strong>, S. Lin, et al., preprint (2025)</p>
     </div>
 
     <div class="pub">
       <p>Power efficient MoS<sub>2</sub> synaptic devices based on Maxwell–Wagner interfacial charging in binary oxides <span style="background:var(--sage-soft); color:#5c7568; font-size:12px; font-weight:600; border-radius:999px; padding:2px 10px; margin-left:6px;">first author</span></p>
-      <p class="venue"><strong>J. Zou</strong>, S. Lin, T. Huang, H. Liu, Y. Liu, Y. Zhong, et al. — 2D Materials 11 (1), 015009 (2024)</p>
+      <p class="venue"><strong>J. Zou</strong>, S. Lin, T. Huang, H. Liu, Y. Liu, Y. Zhong, et al., 2D Materials 11 (1), 015009 (2024)</p>
     </div>
 
     <div class="pub">
       <p>Physical Vapor Deposition of High-Mobility P-Type Tellurium and Its Applications for Gate-Tunable van der Waals PN Photodiodes</p>
-      <p class="venue">T. Huang, S. Lin, <strong>J. Zou</strong>, Z. Wang, Y. Zhong, et al. — ACS Applied Materials & Interfaces 17 (1), 1861–1868 (2024)</p>
+      <p class="venue">T. Huang, S. Lin, <strong>J. Zou</strong>, Z. Wang, Y. Zhong, et al., ACS Applied Materials & Interfaces 17 (1), 1861–1868 (2024)</p>
     </div>
 
     <div class="pub">
       <p>Artificial neuronal devices based on emerging materials: neuronal dynamics and applications</p>
-      <p class="venue">H. Liu, Y. Qin, H.-Y. Chen, J. Wu, J. Ma, Z. Du, N. Wang, <strong>J. Zou</strong>, et al. — Advanced Materials 35 (37), 2205047 (2023)</p>
+      <p class="venue">H. Liu, Y. Qin, H.-Y. Chen, J. Wu, J. Ma, Z. Du, N. Wang, <strong>J. Zou</strong>, et al., Advanced Materials 35 (37), 2205047 (2023)</p>
     </div>
 
     <div class="pub">
       <p>Circuit-level memory technologies and applications based on 2D materials</p>
-      <p class="venue">J. Ma, H. Liu, N. Yang, <strong>J. Zou</strong>, S. Lin, Y. Zhang, et al. — Advanced Materials 34 (48), 2202371 (2022)</p>
+      <p class="venue">J. Ma, H. Liu, N. Yang, <strong>J. Zou</strong>, S. Lin, Y. Zhang, et al., Advanced Materials 34 (48), 2202371 (2022)</p>
     </div>
 
     <div class="pub">
       <p>Controlled growth of two-dimensional InAs single crystals via van der Waals epitaxy</p>
-      <p class="venue">J. Dai, T. Yang, Z. Jin, Y. Zhong, X. Hu, <strong>J. Zou</strong>, et al. — Nano Research 15 (11), 9954–9959 (2022)</p>
+      <p class="venue">J. Dai, T. Yang, Z. Jin, Y. Zhong, X. Hu, <strong>J. Zou</strong>, et al., Nano Research 15 (11), 9954–9959 (2022)</p>
     </div>
 
     <div class="pub">
       <p>Strongly surface state carrier-dependent spin–orbit torque in magnetic topological insulators</p>
-      <p class="venue">X. Che, Q. Pan, B. Vareskic, <strong>J. Zou</strong>, L. Pan, P. Zhang, et al. — Advanced Materials 32 (16), 1907661 (2020)</p>
+      <p class="venue">X. Che, Q. Pan, B. Vareskic, <strong>J. Zou</strong>, L. Pan, P. Zhang, et al., Advanced Materials 32 (16), 1907661 (2020)</p>
     </div>
 
     <div class="pub">
       <p>Band engineering in epitaxial monolayer transition metal dichalcogenides alloy Mo<sub>x</sub>W<sub>1−x</sub>Se<sub>2</sub> thin films</p>
-      <p class="venue">X. Xie, Y. Ding, J. Zong, W. Chen, <strong>J. Zou</strong>, et al. — Applied Physics Letters 116 (19) (2020)</p>
+      <p class="venue">X. Xie, Y. Ding, J. Zong, W. Chen, <strong>J. Zou</strong>, et al., Applied Physics Letters 116 (19) (2020)</p>
     </div>
 
     <div class="pub">
       <p>Growth and Thermo-driven Crystalline Phase Transition of Metastable Monolayer 1T′-WSe<sub>2</sub> Thin Film
         <a href="https://doi.org/10.1038/s41598-019-39238-7" target="_blank" rel="noopener">doi:10.1038/s41598-019-39238-7</a></p>
-      <p class="venue">W. Chen, X. Xie, J. Zong, T. Chen, D. Lin, F. Yu, S. Jin, L. Zhou, <strong>J. Zou</strong>, et al. — Scientific Reports 9, 2685 (2019)</p>
+      <p class="venue">W. Chen, X. Xie, J. Zong, T. Chen, D. Lin, F. Yu, S. Jin, L. Zhou, <strong>J. Zou</strong>, et al., Scientific Reports 9, 2685 (2019)</p>
     </div>
 
     <p style="font-size:14px; color:var(--soft);">
@@ -524,11 +430,11 @@
     <h2 class="sec">Contact</h2>
     <p>
       The fastest way to reach me is email:
-      <a href="mailto:jingyizou01@gmail.com">jingyizou01@gmail.com</a>,
-      or find me on <a href="https://www.linkedin.com/in/jingyi-z/" target="_blank" rel="noopener">LinkedIn</a>.
+      <a href="mailto:jingyizou01@gmail.com">jingyizou01@gmail.com</a>, or find me on
+      <a href="https://www.linkedin.com/in/jingyi-z/" target="_blank" rel="noopener">LinkedIn</a>.
       I'm always happy to talk about tactile sensing, robot learning, or
-      low-cost robot hardware — and I'm currently open to postdoc and
-      industry R&amp;D opportunities.
+      low-cost robot hardware, and I'm currently open to postdoc and industry
+      R&amp;D opportunities.
     </p>
   </div>
 </section>

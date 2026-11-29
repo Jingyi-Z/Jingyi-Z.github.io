@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jingyi Zou CV</title>
+<style>
+  :root { --ink: #1a1a1a; --rule: #444; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: #fff;
+         max-width: 8.5in; margin: 0 auto; padding: 0.9in 0.85in; font-size: 10.5pt; line-height: 1.45; }
+  h1 { text-align: center; font-size: 20pt; margin: 0 0 4px; font-weight: 700; }
+  .contact { text-align: center; font-size: 9.5pt; margin-bottom: 18px; }
+  a { color: #1a4fa3; text-decoration: underline; text-decoration-color: #b9c8e6; text-underline-offset: 2px; }
+  a:hover { text-decoration-color: #1a4fa3; }
+  .contact a { text-decoration: none; }
+  html { background: #EBECEE; }
+  @media screen { body { margin: 24px auto; box-shadow: 0 0 0 1px #d5d6da; font-size: 11.5pt; } }
+  @media print { .screen-only { display: none; } html { background: #fff; } }
+  h2 { font-size: 10.5pt; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+       border-bottom: 1px solid var(--rule); padding-bottom: 2px; margin: 16px 0 8px; }
+  .entry { margin-bottom: 6px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row .date { white-space: nowrap; font-size: 10pt; }
+  .role { font-weight: 700; }
+  .sub { font-style: italic; font-size: 10pt; }
+  ul { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin-bottom: 3px; }
+  table.skills { border-collapse: collapse; width: 100%; }
+  table.skills td { vertical-align: top; padding: 2px 12px 2px 0; }
+  table.skills td:first-child { font-weight: 700; white-space: nowrap; width: 1.8in; }
+  .pub { margin-bottom: 6px; padding-left: 20px; text-indent: -20px; }
+  .pub b { font-weight: 700; }
+  sub { font-size: 0.75em; }
+  @page { size: Letter; margin: 0.6in 0.65in; }
+  @media print { body { padding: 0; max-width: none; } }
+  @media (max-width: 640px) { body { padding: 20px 16px; margin: 0 auto; } .row { flex-direction: column; gap: 0; } }
+  li, .pub, .entry, table.skills, p { break-inside: avoid; }
+  h2, .entry { break-after: avoid; }
+  li { orphans: 3; widows: 3; }
+</style>
+</head>
+<body>
+
+<h1>Jingyi Zou</h1>
+<div class="contact"><a href="mailto:jingyizou01@gmail.com">jingyizou01@gmail.com</a> &middot; Pittsburgh, PA, USA<br><a href="https://www.linkedin.com/in/jingyi-zou">LinkedIn</a> &middot; <a href="https://scholar.google.com/citations?user=lxYhBAUAAAAJ">Google Scholar</a> &middot; <a href="https://jingyi-z.github.io">Website</a> &middot; <a href="https://github.com/Jingyi-Z">GitHub</a> &middot; <a href="https://huggingface.co/Jingyi-Z">Hugging Face</a><span class="screen-only"> &middot; <a href="Jingyi_Zou_CV.pdf" download>PDF</a></span></div>
+
+<h2>Education</h2>
+<div class="entry row"><div><span class="role">Ph.D. in Electrical and Computer Engineering, Carnegie Mellon University</span><br><span class="sub">Advisor: Dr. Xu Zhang</span></div><div class="date">May 2025</div></div>
+<div class="entry row"><div><span class="role">B.S. in Physics, Major in Condensed Matter Physics, Nanjing University</span></div><div class="date">Jun. 2019</div></div>
+
+<h2>Current Position</h2>
+<div class="entry row"><div><span class="role">Postdoctoral Research Fellow, Robotics and Tactile Sensing</span><br><span class="sub">Supervisor: Prof. Min Xu &middot; Computational Biology Department, School of Computer Science, Carnegie Mellon University</span></div><div class="date">2025 to present</div></div>
+<ul>
+  <li>Leading a physical AI team that spans two CMU research groups, the labs of Prof. Xu Zhang and Prof. Min Xu, with eight members including three postdoctoral researchers working on sensor development, model architecture and acceleration, and explainable vision language action models, as well as M.S., visiting and undergraduate researchers covering tactile encoders, XArm manipulation, robot teleoperation, egocentric video labeling and PCB development.</li>
+  <li>Developing tactile fingertip grippers for robotic manipulation, including a magnet embedded TPU fingertip and dual 52-taxel Paxini fingertips, integrated with the open source LeRobot framework (<a href="https://github.com/Jingyi-Z/lerobot-paxini">lerobot-paxini</a>, on PyPI as <a href="https://pypi.org/project/lerobot-camera-paxini/">camera</a> and <a href="https://pypi.org/project/lerobot-robot-so101-paxini/">robot</a> plugins), and released contact-rich manipulation datasets on Hugging Face (<a href="https://huggingface.co/datasets/Jingyi-Z/mlxtac">MLXTAC</a>, <a href="https://huggingface.co/datasets/Jingyi-Z/sotac">SoTac</a>).</li>
+  <li>Studying how tactile sensing improves imitation learning policies, extending ACT and Pi0.5 from a no-tactile baseline to tactile state inputs and learned tactile encoders across three manipulation tasks (<a href="https://github.com/Jingyi-Z/lerobotac/tree/hall-sensor">code</a>, <a href="https://huggingface.co/Jingyi-Z">checkpoints</a>, <a href="https://huggingface.co/spaces/Jingyi-Z/lerobotac-dataset-visualizer">dataset visualizer</a>).</li>
+  <li>Set up a sim-to-real imitation learning pipeline with NVIDIA Isaac Sim and GR00T fine-tuning, evaluated in simulation and on real hardware.</li>
+  <li>Led the team that contributed 22 accepted two-arm manipulation tasks to the Robocurve benchmark, the eighth highest count among 88 teams, and personally built 19 of the 22. Twelve of the tasks are steps of device fabrication, each built in simulation with a scoring rule and a scripted demonstration (<a href="https://jingyi-z.github.io/robocurve/">report</a>, <a href="https://github.com/robocurve/benchmark-tasks">task repository</a>).</li>
+</ul>
+
+<h2>Ph.D. Research</h2>
+<div class="entry"><span class="role">Power-Efficient MoS<sub>2</sub> Interfacial-Charge-Gated Synaptic (ICGS) Transistor</span></div>
+<ul>
+  <li>Designed and fabricated a three-terminal MoS<sub>2</sub> ICGS transistor with constantly low programming power near 50 pW across a wide dynamic range near 10<sup>5</sup>.</li>
+  <li>Identified several unique features of the ICGS device, including post-pulse shift of the transfer characteristic curve and excitatory-to-inhibitory polarity reversal via oxide stack inversion.</li>
+  <li>Proposed a physics-based model that attributes the synaptic behavior of the ICGS transistor to the Maxwell-Wagner instability theory and conducted a series of control experiments for verification.</li>
+  <li>Demonstrated a CMOS-compatible approach to build power-efficient synaptic devices with tunable neuromorphic dynamics for AI applications.</li>
+</ul>
+<div class="entry"><span class="role">Physical Reservoir Computing Systems based on 2D Synaptic Devices</span></div>
+<ul>
+  <li>Established a Python-based, semi-empirical device simulator consisting of a static 2D-FET core coupled with bias-dependent dynamic interfacial charging states, and developed comprehensive correlations between input voltage signals and quantitative metrics of synaptic learning behaviors.</li>
+  <li>Reproduced the key device fingerprints of a 2D ICGS transistor using the device simulator and exposed the physically meaningful parameters that can be calibrated to device data.</li>
+  <li>Built a time-multiplexed single-device reservoir for MNIST digit classification and obtained about 93% validation accuracy using a linear readout layer.</li>
+  <li>Transferred the framework to temporal signal benchmarks including MIT-BIH ECG arrhythmia detection, improving accuracy by 13 percentage points over no-reservoir baselines, and industrial sensor fault detection, improving accuracy by 17.5 percentage points. A first author manuscript on this work is under review.</li>
+</ul>
+
+<h2>Teaching, Mentoring and Outreach</h2>
+<div class="entry"><span class="role">Teaching Assistant, Carnegie Mellon University</span></div>
+<ul>
+  <li>Course 18-819, Memory Devices and Technology: held office hours, graded assignments and exams.</li>
+  <li>Course 18-615, Micro and Nano Systems Fabrication: developed new problem sets, graded homework and lab reports, and held weekly office hours.</li>
+  <li>From Sand to Silicon: The Making of Intelligence, part of the Gelfand Outreach Program: assisted ninth grade students with hands-on electrical experiments, answered their questions, and shared recent research findings of Zhang Lab.</li>
+</ul>
+<div class="entry"><span class="role">Mentoring</span></div>
+<ul>
+  <li>Mentored two M.S. students and five undergraduate students, including training in nanofabrication and electrical measurement.</li>
+  <li>Led a team of four undergraduate students in dataset segmentation and labeling in support of the development of an electrochromic hyperspectral in-sensor computing unit.</li>
+</ul>
+
+<h2>Honors</h2>
+<ul>
+  <li>Dean's Fellowship, Carnegie Mellon University, 2020 to 2025.</li>
+  <li>Outstanding Students Award, Nanjing University, 2019.</li>
+  <li>Cross-disciplinary Scholars in Science and Technology, UCLA, 2018.</li>
+  <li>Graduates 1979 Scholarship, Nanjing University, 2017.</li>
+</ul>
+
+<h2>Professional Service</h2>
+<ul>
+  <li>Journal reviewer for Advanced Optical Materials (2026), Nature Sensors (2025) and Nano Letters (2025).</li>
+  <li>Co-reviewer for Science Advances (2025) and Nature Communications (2025).</li>
+</ul>
+
+<h2>Additional Research Experience</h2>
+<div class="entry row"><div><span class="role">MBE Lab, Nanjing University, China</span><br><span class="sub">Mentor: Dr. Yi Zhang</span></div><div class="date">Sep. 2017 to May 2019</div></div>
+<ul>
+  <li>Realized the MBE growth of monolayer Mo<sub>x</sub>W<sub>1−x</sub>Se<sub>2</sub> alloys with a controllable stoichiometric ratio, characterized via RHEED, STM and ARPES.</li>
+  <li>Determined the 1T&prime; to 2H phase transition temperature of monolayer WSe<sub>2</sub> through analysis of RHEED stripes.</li>
+</ul>
+<div class="entry row"><div><span class="role">Device Research Lab, University of California, Los Angeles, USA</span><br><span class="sub">Mentor: Dr. Kang L. Wang &middot; The Cross-disciplinary Scholars in Science and Technology (UCLA-CSST) Program</span></div><div class="date">Jul. to Sep. 2018</div></div>
+<ul>
+  <li>Measured magnetic switching in magnetic topological insulator and antiferromagnet systems under ultralow temperature, and estimated the effective field and spin-orbit torque efficiency by loop shift and second harmonic methods.</li>
+  <li>Proposed candidate materials for room temperature antiferromagnetic spintronics devices.</li>
+</ul>
+<div class="entry row"><div><span class="role">Institute of High Energy Physics, Beijing, China</span><br><span class="sub">Mentor: Dr. Yuhui Dong</span></div><div class="date">Aug. 2017</div></div>
+<ul>
+  <li>Simulated the image and light distribution of X-rays in the focal plane of a Kinoform lens by fast Fourier transformation, and X-ray transmission in optical lenses via the beam propagation method.</li>
+</ul>
+
+<h2>Skills</h2>
+<table class="skills">
+  <tr><td>ML toolset</td><td>TensorFlow, PyTorch, Scikit-learn, Pandas, NumPy, Matplotlib</td></tr>
+  <tr><td>Coding and simulation</td><td>Python, MATLAB, Cadence Virtuoso, Verilog-A, COMSOL Multiphysics</td></tr>
+  <tr><td>Nanofabrication</td><td>Thin film deposition by EBE, ALD, CVD, sputtering and MBE; EBL and photolithography; RIE and wet etch</td></tr>
+  <tr><td>Characterization</td><td>Electrical characterization, SEM, AFM, STM, Raman spectroscopy, ARPES, XRD, RHEED</td></tr>
+  <tr><td>Robotics</td><td>Imitation learning, LeRobot, NVIDIA Isaac Sim, sim-to-real transfer, tactile sensor integration, 3D printing</td></tr>
+</table>
+
+<h2>Publications</h2>
+<p><b>Citation metrics:</b> 380 citations, h-index 8, i10-index 8 per <a href="https://scholar.google.com/citations?user=lxYhBAUAAAAJ">Google Scholar</a> as of November 2026.</p>
+<div class="pub"><b>Zou, J.</b>, Xie, H., Zhang, N., Zhong, Y., Huang, T., Lin, S., Cao, C., Li, X., Li, Y., Shen, S., Xu, M., &amp; Zhang, X. (under review). Mechanism-anchored modelling of MoS<sub>2</sub> synaptic devices for efficient physical reservoir computing.</div>
+<div class="pub">Zhong, Y., Liu, X., Wang, Z., <b>Zou, J.</b>, Huang, T., Lin, S., et al. (2026). Tunable pixelated graphene based thermal infrared emitter array and its electrothermal characterization. <i>Journal of Quantitative Spectroscopy and Radiative Transfer</i>, 109817.</div>
+<div class="pub">Liu, X., Zhong, Y., Wang, Z., Huang, T., Lin, S., <b>Zou, J.</b>, et al. (2025). Electrically programmable pixelated coherent mid-infrared thermal emission. <i>Nature Communications</i>, 16(1), 1665.</div>
+<div class="pub">Zhong, Y., Liu, X., Wang, Z., Huang, T., <b>Zou, J.</b>, Lin, S., et al. (2025). Reconfigurable Integrated High-Speed Thermal Metamaterial Pixel Arrays. <i>Nano Letters</i>, 25(33), 12712-12718.</div>
+<div class="pub">Zhong, Y., Liu, X., Wang, Z., Huang, T., <b>Zou, J.</b>, Lin, S., et al. (2025). Reconfigurable Ultrafast Thermal Metamaterial Pixel Arrays by Dual-Gate Graphene Transistors. <i>arXiv preprint</i> <a href="https://arxiv.org/abs/2506.04372">arXiv:2506.04372</a>.</div>
+<div class="pub"><b>Zou, J.</b>, Lin, S., Huang, T., Liu, H., Liu, Y., Zhong, Y., et al. (2023). Power efficient MoS<sub>2</sub> synaptic devices based on Maxwell-Wagner interfacial charging in binary oxides. <i>2D Materials</i>, 11(1), 015009.</div>
+<div class="pub">Huang, T., Lin, S., <b>Zou, J.</b>, Wang, Z., Zhong, Y., Li, J., et al. (2024). Physical Vapor Deposition of High-Mobility P-Type Tellurium and Its Applications for Gate-Tunable van der Waals PN Photodiodes. <i>ACS Applied Materials &amp; Interfaces</i>, 17(1), 1861-1868.</div>
+<div class="pub">Liu, H., Qin, Y., Chen, H. Y., Wu, J., Ma, J., Du, Z., Wang, N., <b>Zou, J.</b>, et al. (2023). Artificial Neuronal Devices Based on Emerging Materials: Neuronal Dynamics and Applications. <i>Advanced Materials</i>, 2205047.</div>
+<div class="pub">Ma, J., Liu, H., Yang, N., <b>Zou, J.</b>, Lin, S., Zhang, Y., et al. (2022). Circuit-Level Memory Technologies and Applications based on 2D Materials. <i>Advanced Materials</i>, 34(48), 2202371.</div>
+<div class="pub">Dai, J., Yang, T., Jin, Z., Zhong, Y., Hu, X., <b>Zou, J.</b>, et al. (2022). Controlled growth of two-dimensional InAs single crystals via van der Waals epitaxy. <i>Nano Research</i>, 15(11), 9954-9959.</div>
+<div class="pub">Che, X., Pan, Q., Vareskic, B., <b>Zou, J.</b>, Pan, L., Zhang, P., et al. (2020). Strongly Surface State Carrier-Dependent Spin-Orbit Torque in Magnetic Topological Insulators. <i>Advanced Materials</i>, 32(16), 1907661.</div>
+<div class="pub">Xie, X., Ding, Y., Zong, J., Chen, W., <b>Zou, J.</b>, et al. (2020). Band engineering in epitaxial monolayer transition metal dichalcogenides alloy Mo<sub>x</sub>W<sub>1−x</sub>Se<sub>2</sub> thin films. <i>Applied Physics Letters</i>, 116(19), 193101.</div>
+<div class="pub">Chen, W., Xie, X., Zong, J., Chen, T., Lin, D., Yu, F., Jin, S., Zhou, L., <b>Zou, J.</b>, et al. (2019). Growth and Thermo-driven Crystalline Phase Transition of Metastable Monolayer 1T&prime;-WSe<sub>2</sub> Thin Film. <i>Scientific Reports</i>, 9(1), 2685. <a href="https://doi.org/10.1038/s41598-019-39238-7">doi:10.1038/s41598-019-39238-7</a></div>
+
+</body>
+</html>
