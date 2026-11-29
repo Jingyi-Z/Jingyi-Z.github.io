@@ -34,7 +34,7 @@
   sub { font-size: 0.75em; }
   @page { size: Letter; margin: 0.6in 0.65in; }
   @media print { body { padding: 0; max-width: none; } }
-  @media (max-width: 640px) { body { padding: 20px 16px; margin: 0 auto; } .row { flex-direction: column; gap: 0; } }
+  @media (max-width: 640px) { body { padding: 20px 16px; margin: 0 auto; } table.skills, table.skills tbody, table.skills tr, table.skills td { display: block; width: auto; } table.skills td:first-child { width: auto; padding-top: 6px; } ul { padding-left: 18px; } .pub { padding-left: 14px; text-indent: -14px; } .row { flex-direction: column; gap: 0; } }
   li, .pub, .entry, table.skills, p { break-inside: avoid; }
   h2, .entry { break-after: avoid; }
   li { orphans: 3; widows: 3; }

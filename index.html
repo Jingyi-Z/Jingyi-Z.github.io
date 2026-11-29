@@ -53,7 +53,7 @@
 
   .feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; background: var(--card);
              border: 1px solid var(--line); border-radius: 8px; overflow: hidden; text-decoration: none; }
-  .feature img { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--shot); min-height: 220px; }
+  .feature img, .feature video { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--shot); min-height: 220px; }
   .feature .txt { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; }
   .feature .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
   .feature h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.12; margin-bottom: 10px; }
@@ -67,7 +67,11 @@
   .updates .feature h3 { font-size: 24px; }
   .updates .feature.text h3 { font-size: 20px; }
   .updates .feature p a { color: var(--ink); }
-  .updates .feature img { max-height: 300px; }
+  .updates .feature img, .updates .feature video { max-height: 300px; }
+  .prose { max-width: 760px; }
+  .prose p { font-family: var(--serif); font-size: 19px; line-height: 1.65; }
+  .prose h3 { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin: 26px 0 6px; }
+  .prose h3:first-child { margin-top: 0; }
   section { padding: 34px 0; }
   h2.sec { font-family: var(--serif); font-weight: 500; font-size: 30px; letter-spacing: -.01em; margin-bottom: 20px; }
 
@@ -84,9 +88,11 @@
   .zouki-banner svg { flex-shrink: 0; }
   .zouki-banner h3 { font-family: var(--serif); font-weight: 500; font-size: 21px; margin-bottom: 4px; }
   .zouki-banner p { font-size: 14.5px; color: var(--soft); max-width: 560px; }
-  .zouki-banner a.btn { margin-left: auto; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px;
+  .zouki-banner > div:not(.actions) { flex: 1 1 320px; min-width: 0; }
+  .zouki-banner .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+  .zouki-banner a.btn { background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px;
                         padding: 9px 20px; border-radius: 999px; text-decoration: none; border: 1px solid var(--ink); }
-  .zouki-banner a.btn.ghost { margin-left: 0; background: transparent; color: var(--ink); border-color: var(--line); }
+  .zouki-banner a.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
   .zouki-banner a.btn.ghost:hover { border-color: var(--ink); }
 
   #news .card { padding: 6px 24px; }
@@ -98,10 +104,10 @@
   .news-list p strong { font-weight: 600; }
   code { font-family: "SF Mono", Consolas, "Liberation Mono", monospace; font-size: .9em; }
 
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .gallery figure { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-  .gallery figcaption { padding: 14px 18px; font-size: 13.5px; color: var(--soft); line-height: 1.5; }
+  .gallery img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+  .gallery figcaption { padding: 12px 14px; font-size: 13px; color: var(--soft); line-height: 1.5; }
   .gallery figcaption strong { color: var(--ink); font-weight: 600; }
 
   .pub { padding: 16px 0; border-top: 1px solid var(--line); max-width: 820px; }
@@ -115,14 +121,40 @@
   footer .foot-links { margin-left: auto; display: flex; gap: 16px; }
 
   @media (max-width: 760px) {
-    nav a:not(.name):not(.zouki) { display: none; }
+    nav .wrap { gap: 14px; overflow-x: auto; scrollbar-width: none; }
+    nav .wrap::-webkit-scrollbar { display: none; }
+    nav a, #theme { white-space: nowrap; flex-shrink: 0; }
+    nav a:not(.name):not(.zouki) { padding: 8px 0; }
+    .hero .links { gap: 0 20px; }
+    .hero .links a { padding: 7px 0; }
+    header.hero { padding-top: 44px; }
     .feature { grid-template-columns: 1fr; }
     .updates { grid-template-columns: 1fr; }
-    .zouki-banner a.btn { margin-left: 0; }
+    .gallery { grid-template-columns: 1fr; }
+    .zouki-banner .actions { margin-left: 0; }
     .news-list li { grid-template-columns: 1fr; gap: 2px; }
     .hero p.lead { font-size: 18px; }
     .wrap { padding: 0 16px; }
   }
+
+  /* Reader panel: opens a report over the page so the reader keeps their place. */
+  .reader { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: center; align-items: stretch;
+            padding: 24px; background: color-mix(in srgb, var(--ink) 55%, transparent); }
+  :root[data-theme="dark"] .reader { background: rgba(4, 7, 14, .72); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reader { background: rgba(4, 7, 14, .72); } }
+  .reader .panel { display: flex; flex-direction: column; width: 100%; max-width: 1120px; background: var(--bg);
+                   border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .reader .bar { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .reader .bar .t { font-family: var(--serif); font-size: 17px; margin-right: auto; min-width: 0; overflow: hidden;
+                    text-overflow: ellipsis; white-space: nowrap; }
+  .reader .bar a { font-size: 13.5px; color: var(--soft); text-decoration: none; white-space: nowrap; }
+  .reader .bar a:hover { color: var(--ink); }
+  .reader .bar button { font: inherit; font-size: 13.5px; cursor: pointer; color: var(--ink); background: transparent;
+                        border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+  .reader .bar button:hover { border-color: var(--ink); }
+  .reader iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
+  body.reading { overflow: hidden; }
+  @media (max-width: 760px) { .reader { padding: 0; } .reader .panel { border: 0; border-radius: 0; } }
 </style>
 </head>
 <body>
@@ -171,8 +203,8 @@
   <div class="wrap">
     <h2 class="sec">Recent updates</h2>
     <div class="updates">
-    <a class="feature" href="robocurve/">
-      <img src="robocurve/img/lead.jpg" alt="Two robot arms at a simulated bench with a spin coater, a wafer and tweezers" loading="lazy" />
+    <a class="feature" href="robocurve/" data-reader="Can a robot work in a fab?">
+      <video src="robocurve/vid/lead.mp4" poster="robocurve/img/lead.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Two robot arms load a wafer onto a spin coater with tweezers, in simulation"></video>
       <div class="txt">
         <span class="kicker">Nov 2026</span>
         <h3>22 robot tasks accepted into the Robocurve benchmark</h3>
@@ -216,7 +248,7 @@
       </div>
     </div>
     <div class="feature">
-      <img src="photos/xlerobot.png" alt="XLeRobot dual-arm mobile manipulator on a lab cart" loading="lazy" />
+      <img src="photos/xlerobot.png" style="object-position: 50% 15%" alt="XLeRobot dual-arm mobile manipulator on a lab cart" loading="lazy" />
       <div class="txt">
         <span class="kicker">Aug 2026</span>
         <h3>XLeRobot fully assembled</h3>
@@ -236,77 +268,35 @@
 
 <section id="research">
   <div class="wrap">
-    <h2 class="sec">Research</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="tag hw">Hardware</span>
-        <h3>Tactile fingertip grippers</h3>
-        <p>
-          SO-101 gripper jaws redesigned around commercial Hall-effect tactile
-          sensors: a magnet-embedded TPU fingertip for the MLX90393 single-taxel
-          sensor and dual 52-taxel Paxini fingertips, with real-time recording
-          integrated into the LeRobot stack.
-        </p>
-      </div>
-      <div class="card">
-        <span class="tag data">Dataset</span>
-        <h3>MLXTAC</h3>
-        <p>
-          A contact-rich manipulation dataset pairing single-taxel magnetic
-          tactile sensing with wrist and top RGB and proprioception, 70
-          episodes of grasping and pick-and-place, openly released.
-        </p>
-        <a class="more" href="https://huggingface.co/datasets/Jingyi-Z/mlxtac" target="_blank" rel="noopener">Dataset ↗</a>
-      </div>
-      <div class="card">
-        <span class="tag ml">Robot learning</span>
-        <h3>Tactile policy learning</h3>
-        <p>
-          Measuring how touch improves manipulation policies by climbing a
-          ladder of tactile integrations in ACT and Pi0.5, from baseline to
-          tactile-as-state to learned encoders, in a policy-agnostic fork of
-          LeRobot.
-        </p>
-        <a class="more" href="https://github.com/Jingyi-Z/lerobotac/tree/hall-sensor" target="_blank" rel="noopener">Code ↗</a>
-      </div>
-      <div class="card">
-        <span class="tag ml">Sim-to-real</span>
-        <h3>Sim-to-real with NVIDIA Isaac</h3>
-        <p>
-          An end-to-end imitation-learning pipeline: Isaac Sim tasks and demos,
-          GR00T fine-tuning on a cloud GPU, and deployment to a real SO-101
-          through a Raspberry Pi robot client, now working on closing the
-          sim-to-real gap.
-        </p>
-      </div>
-      <div class="card">
-        <span class="tag hw">Platform</span>
-        <h3>XLeRobot dual-arm mobile manipulator</h3>
-        <p>
-          A low-cost dual-arm, mobile SO-101 platform with fin-ray grippers and
-          VR teleoperation, built for bimanual, contact-rich data collection
-          with tactile integration.
-        </p>
-      </div>
-      <div class="card">
-        <span class="tag hw">Sensing</span>
-        <h3>Custom 16-taxel tactile PCB</h3>
-        <p>
-          A custom fingertip PCB with sixteen taxels and a microphone channel
-          sampling at ~130 Hz, designed for dense contact-event detection on
-          low-cost grippers.
-        </p>
-      </div>
-      <div class="card">
-        <span class="tag hw">New direction</span>
-        <h3>Power-efficient tactile sensing</h3>
-        <p>
-          Mobile manipulators on battery power can't afford power-hungry
-          tactile arrays, a constraint I hit first-hand on XLeRobot. Building
-          on my low-power device background, I'm exploring high-frequency
-          tactile sensing that embedded robots can actually carry.
-        </p>
-      </div>
+    <h2 class="sec">Research interests</h2>
+    <div class="prose">
+      <h3>Touch as a way to save energy</h3>
+      <p>
+        Whether touch helps a robot is largely settled. I ask a different
+        question: if a cheap, low-power tactile signal handles contact, can
+        the expensive vision model run slower? On a battery-powered mobile
+        robot, that trade is measured in watts and in response time.
+      </p>
+      <h3>Tasks where vision is not enough</h3>
+      <p>
+        A tactile result only means something on a task that vision alone
+        cannot do well. I design the task before the sensor or the policy,
+        and I take tasks from real work, such as the cleanroom steps behind
+        RoboFab, where the rules come from how the tool behaves.
+      </p>
+      <h3>Sensors and policies designed together</h3>
+      <p>
+        Hardware papers and policy papers rarely meet. My training is in
+        device physics and fabrication, and my team covers sensors, circuits,
+        data and learning, so we can design the sensor and the policy for
+        each other.
+      </p>
+      <h3>Low cost, open and checkable</h3>
+      <p>
+        I work on robot arms that a small lab can afford, and release the
+        sensor plugins, datasets and checkpoints so others can repeat the
+        work.
+      </p>
     </div>
   </div>
 </section>
@@ -316,7 +306,11 @@
     <h2 class="sec">In the lab</h2>
     <div class="gallery">
       <figure>
-        <img src="photos/xlerobot.png" alt="XLeRobot dual-arm mobile manipulator fully assembled on a lab cart" loading="lazy" />
+        <img src="photos/so101-bench.jpg" style="object-position: top" alt="SO-101 follower arm on a bench with labelled overhead, wrist and two side cameras, tactile gripper jaws and a leader arm" loading="lazy" />
+        <figcaption><strong>SO-101 tactile bench.</strong> A follower arm with tactile pads on the gripper jaws, an overhead camera, a wrist camera and two side cameras, driven from a leader arm.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/xlerobot.png" style="object-position: 50% 15%" alt="XLeRobot dual-arm mobile manipulator fully assembled on a lab cart" loading="lazy" />
         <figcaption><strong>XLeRobot, standing.</strong> Dual SO-101 arms with
         fin-ray grippers, camera mast and mecanum wheel base, the platform for
         bimanual, contact-rich data collection.</figcaption>
@@ -339,8 +333,10 @@
         <h3>Zouki, my research workbench</h3>
         <p>An AI-assisted workbench I built to track my projects and write my progress reports. The updates on this page come from it. Want to help with something? Check the open quests.</p>
       </div>
-      <a class="btn" href="https://zouki-gnhh.onrender.com">Open Zouki ↗</a>
-      <a class="btn ghost" href="https://zouki-gnhh.onrender.com/q">Quest board ↗</a>
+      <div class="actions">
+        <a class="btn" href="https://zouki-gnhh.onrender.com">Open Zouki ↗</a>
+        <a class="btn ghost" href="https://zouki-gnhh.onrender.com/q">Quest board ↗</a>
+      </div>
     </div>
   </div>
 </section>
@@ -460,6 +456,55 @@
       try { localStorage.setItem('rc-theme', t); } catch (e) {}
       label();
     });
+  })();
+</script>
+
+<script>
+  // Reader panel. A link with data-reader opens its page in a panel over this
+  // one, so closing it returns the reader to the same spot. The page still has
+  // its own address: "Open as page" and Ctrl or middle click go there.
+  (function () {
+    var open = null, lastFocus = null;
+    function close(fromHistory) {
+      if (!open) return;
+      open.remove(); open = null;
+      document.body.classList.remove('reading');
+      if (lastFocus) lastFocus.focus();
+      if (!fromHistory && history.state && history.state.reader) history.back();
+    }
+    function show(link) {
+      if (open) return;
+      lastFocus = link;
+      var url = link.getAttribute('href');
+      var el = document.createElement('div');
+      el.className = 'reader';
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-modal', 'true');
+      el.setAttribute('aria-label', link.dataset.reader);
+      el.innerHTML = '<div class="panel"><div class="bar"><span class="t"></span>' +
+        '<a target="_blank" rel="noopener">Open as page \u2197</a><button type="button">Close</button></div>' +
+        '<iframe loading="eager"></iframe></div>';
+      el.querySelector('.t').textContent = link.dataset.reader;
+      el.querySelector('a').href = url;
+      el.querySelector('iframe').src = url;
+      el.querySelector('iframe').title = link.dataset.reader;
+      el.querySelector('button').addEventListener('click', function () { close(false); });
+      el.addEventListener('click', function (ev) { if (ev.target === el) close(false); });
+      document.body.appendChild(el);
+      document.body.classList.add('reading');
+      open = el;
+      el.querySelector('button').focus();
+      // One history entry, so the browser Back button closes the panel.
+      history.pushState({ reader: true }, '');
+    }
+    document.querySelectorAll('a[data-reader]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+        ev.preventDefault(); show(a);
+      });
+    });
+    window.addEventListener('popstate', function () { close(true); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(false); });
   })();
 </script>
 

@@ -68,12 +68,25 @@
   footer { padding:56px 0 72px; color:var(--muted); font-size:13.5px; } footer p { max-width:720px; }
   @media (max-width:860px) { nav a.hide { display:none; } }
   @media (max-width:520px) { .wrap { padding:0 16px; } .col, .lead { padding:0 16px; } .hero { padding:40px 0 0; } .deck { font-size:19px; } .prose p { font-size:18px; } .tasks { grid-template-columns:1fr; } h2 { font-size:26px; } }
+  nav a.back { color:var(--ink); font-size:14px; text-decoration:none; white-space:nowrap; }
+  nav a.back:hover { text-decoration:underline; text-underline-offset:3px; }
+  nav .name { margin-right:auto; }
+  .backline { margin-bottom:14px; }
+  .backline a { color:var(--ink); }
+  @media (max-width:520px) {
+    .byline { flex-direction:column; gap:2px; }
+    .byline > * + *::before { content:none; }
+    nav a.back { padding:8px 0; }
+  }
+  /* Shown inside the home page's reader panel: the panel has its own bar. */
+  html.embed nav, html.embed .backline { display:none; }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
+    <a class="back" href="../#news" data-back>&larr; Back</a>
     <a class="name" href="../">Zouki</a>
     <a class="hide" href="#robofab">RoboFab tasks</a>
     <a class="hide" href="#tasks">Everyday tasks</a>
@@ -313,6 +326,7 @@
 
 <footer>
   <div class="wrap">
+    <p class="backline"><a href="../#news" data-back>&larr; Back to Jingyi Zou's home page</a></p>
     <p>Task code and scoring are public in <a href="https://github.com/robocurve/benchmark-tasks" target="_blank" rel="noopener">robocurve/benchmark-tasks</a>. Program and team counts are from Robocurve's results announcement of November 26, 2026. A joint paper with the participating teams is in preparation.</p>
   </div>
 </footer>
@@ -346,6 +360,28 @@
         v.src = b.dataset.vid; shot.insertBefore(v, b);
         b.dataset.on = '1'; b.textContent = 'Show start';
         var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      });
+    });
+  })();
+</script>
+<script>
+  // Opened inside the home page's reader panel (see ../index.html).
+  if (window.self !== window.top) document.documentElement.classList.add('embed');
+</script>
+<script>
+  // Back links return the reader to where they were on the home page.
+  // If they arrived from the home page, step back in history so the scroll
+  // position is kept. Otherwise fall through to the link, which opens the
+  // home page at the updates.
+  (function () {
+    var fromHome = false;
+    try {
+      var r = new URL(document.referrer);
+      fromHome = r.origin === location.origin && !/\/robocurve\//.test(r.pathname) && history.length > 1;
+    } catch (e) {}
+    document.querySelectorAll('[data-back]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        if (fromHome) { ev.preventDefault(); history.back(); }
       });
     });
   })();
